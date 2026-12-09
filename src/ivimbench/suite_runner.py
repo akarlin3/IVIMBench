@@ -181,8 +181,8 @@ AVERYCORP_SUITE_REGISTRY: tuple[SuitePackageSpec, ...] = (
         repo="akarlin3/limboAudit",
         license="MIT",
         stage=(
-            "Suite II: Zero-Phantom Citation, Numerical Consistency, Statistical/GRIM "
-            "& Release-Artifact Provenance Gate (v1.0.0)"
+            "Suite II: Zero-Phantom Citation, Numerical Consistency, Statistical/GRIM, "
+            "AI-ism Prose Hygiene & Release-Artifact Provenance Gate (v2.0.0)"
         ),
     ),
 )
@@ -285,6 +285,9 @@ def _extract_core_audit_dict(raw_report: Any, spec: SuitePackageSpec, seed: int)
 
 def _discover_git_commit(spec: SuitePackageSpec) -> str | None:
     """Inspect PEP 610 ``direct_url.json`` metadata if available to capture git commit SHA."""
+    import subprocess
+    import urllib.parse
+
     dist_candidates = [spec.name]
     if spec.name == "sextant-ivim":
         dist_candidates.insert(0, "sextant-core")
@@ -302,6 +305,19 @@ def _discover_git_commit(spec: SuitePackageSpec) -> str | None:
             commit_id = vcs_info.get("commit_id")
             if isinstance(commit_id, str) and commit_id:
                 return commit_id
+            url = str(direct_info.get("url", ""))
+            if spec.name != "ivimbench" and url.startswith("file://"):
+                repo_path = Path(urllib.parse.unquote(urllib.parse.urlparse(url).path))
+                if (repo_path / ".git").exists():
+                    proc = subprocess.run(
+                        ["git", "-C", str(repo_path), "rev-parse", "HEAD"],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    sha = proc.stdout.strip()
+                    if proc.returncode == 0 and len(sha) == 40:
+                        return sha
         except ValueError:
             continue
     return None
@@ -535,6 +551,7 @@ def _format_entry_metrics(entry: Mapping[str, Any], *, sep: str = ", ") -> str:
         "traced_numbers_ratio",
         "adversarial_fault_recall",
         "statcheck_trap_recall",
+        "aiism_trap_recall",
         "semantic_drift_recall",
         "autofix_roundtrip_pass",
         "figure_provenance_pass",
@@ -1255,6 +1272,7 @@ _LIMBO_OPEN_CORE_METRIC_KEYS: tuple[str, ...] = (
     "adversarial_fault_recall",
     "self_citation_fraction",
     "statcheck_trap_recall",
+    "aiism_trap_recall",
 )
 _LIMBO_OPEN_CORE_THRESHOLD_KEYS: tuple[str, ...] = (
     "max_phantom_citations",
@@ -1263,6 +1281,7 @@ _LIMBO_OPEN_CORE_THRESHOLD_KEYS: tuple[str, ...] = (
     "min_adversarial_fault_recall",
     "max_self_citation_fraction",
     "min_statcheck_trap_recall",
+    "min_aiism_trap_recall",
     "consistency_rtol",
     "consistency_atol",
 )
@@ -1279,7 +1298,7 @@ def _compute_open_core_projected_sha256(
     entry: Mapping[str, Any],
     ref: Mapping[str, Any],
 ) -> str | None:
-    """Project a superset ``limbo-audit`` report onto the Open-Core v1.0.0 schema for lock verification."""
+    """Project a superset ``limbo-audit`` report onto the Open-Core v2.0.0 schema for lock verification."""
     if str(entry.get("name")) != "limbo-audit":
         return None
     obs_ver = _parse_semver_tuple(entry.get("version"))

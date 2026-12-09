@@ -6,7 +6,7 @@
   "catalog_size": 7,
   "suite_i_count": 3,
   "suite_ii_count": 4,
-  "catalog_sha256": "d649b4a098df4099c98649e82eecfc10734f29d4a10b8de4dd2bbc6c85bb6e99",
+  "catalog_sha256": "b3186fbe23fa2887ea68e373a2c964337770cf8a70e89d499213cc2cce349a0a",
   "chain_sha256": "d59264137eaab7e06331cd5149106b5a3963de83f237dbe8fcd669c023ea41fa",
   "packages": {
     "sextant-ivim": {
@@ -108,12 +108,12 @@
       "cli": "limbo-audit",
       "repo": "akarlin3/limboAudit",
       "license": "MIT",
-      "stage": "Suite II: Zero-Phantom Citation, Numerical Consistency, Statistical/GRIM & Release-Artifact Provenance Gate (v1.0.0)",
-      "version": "1.0.0",
-      "git_commit": "75ef8584e62acef79574e963d55812a1c36beb1b",
+      "stage": "Suite II: Zero-Phantom Citation, Numerical Consistency, Statistical/GRIM, AI-ism Prose Hygiene & Release-Artifact Provenance Gate (v2.0.0)",
+      "version": "2.0.0",
+      "git_commit": "46c9f451654f1a56d099ff5eadf3aa45185f0269",
       "status": "PASS",
       "seed": 42,
-      "report_sha256": "94800629b83c6d2dafd2d0e5e3ebce5d861dd80a178651d7a00e26f638da9ec1"
+      "report_sha256": "d4fd14822cb74c69ef5a487c203b76197a34f4f65f50be67c47f240c09565020"
     }
   }
 }

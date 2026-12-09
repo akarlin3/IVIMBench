@@ -58,12 +58,12 @@ def test_suite_registry_7_packages_and_limbo_audit_spec() -> None:
     assert limbo.repo == "akarlin3/limboAudit"
     assert limbo.license == "MIT"
     assert limbo.stage.startswith(
-        "Suite II: Zero-Phantom Citation, Numerical Consistency, Statistical/GRIM "
-        "& Release-Artifact Provenance Gate (v1."
+        "Suite II: Zero-Phantom Citation, Numerical Consistency, Statistical/GRIM, "
+        "AI-ism Prose Hygiene & Release-Artifact Provenance Gate (v2."
     )
     assert tuple(
         int(x) for x in limbo.stage.rsplit("(v", 1)[-1].rstrip(")").split(".")[:3]
-    ) >= (1, 0, 0)
+    ) >= (2, 0, 0)
     assert limbo["name"] == "limbo-audit"
     assert limbo["module"] == "limbo_audit.audit"
     assert limbo["repo"] == "akarlin3/limboAudit"
@@ -201,6 +201,7 @@ def test_run_suite_audit_all_and_ivimbench_baseline_lock_verification(tmp_path: 
             assert "traced_numbers_ratio" in normalized
             assert "adversarial_fault_recall" in normalized
             assert "statcheck_trap_recall" in normalized
+            assert "aiism_trap_recall" in normalized
 
     # Verify committed repository audit-baseline.json and audit-lock.json
     baseline_path = REPO_ROOT / "audit-baseline.json"
@@ -220,7 +221,7 @@ def test_run_suite_audit_all_and_ivimbench_baseline_lock_verification(tmp_path: 
     assert baseline_data["packages"]["limbo-audit"]["repo"] == "akarlin3/limboAudit"
     assert baseline_data["packages"]["limbo-audit"]["module"] == "limbo_audit.audit"
     base_limbo_ver = str(baseline_data["packages"]["limbo-audit"]["version"])
-    assert tuple(int(x) for x in base_limbo_ver.split(".")[:3]) >= (1, 0, 0)
+    assert tuple(int(x) for x in base_limbo_ver.split(".")[:3]) >= (2, 0, 0)
     assert baseline_data["packages"]["limbo-audit"]["stage"] == AVERYCORP_SUITE_REGISTRY[-1].stage
     assert baseline_data["packages"]["limbo-audit"]["status"] == "PASS"
     assert baseline_data["packages"]["limbo-audit"]["metrics"]["verified_references"] == 59
@@ -229,6 +230,7 @@ def test_run_suite_audit_all_and_ivimbench_baseline_lock_verification(tmp_path: 
     assert baseline_data["packages"]["limbo-audit"]["metrics"]["traced_numbers_ratio"] == 1.0
     assert baseline_data["packages"]["limbo-audit"]["metrics"]["adversarial_fault_recall"] == 1.0
     assert baseline_data["packages"]["limbo-audit"]["metrics"]["statcheck_trap_recall"] == 1.0
+    assert baseline_data["packages"]["limbo-audit"]["metrics"]["aiism_trap_recall"] == 1.0
     assert len(baseline_data["packages"]["limbo-audit"]["report_sha256"]) == 64
 
     assert lock_data["seed"] == 42
@@ -238,7 +240,7 @@ def test_run_suite_audit_all_and_ivimbench_baseline_lock_verification(tmp_path: 
     assert list(lock_data["packages"].keys()) == expected_names
     assert lock_data["packages"]["limbo-audit"]["cli"] == "limbo-audit"
     lock_limbo_ver = str(lock_data["packages"]["limbo-audit"]["version"])
-    assert tuple(int(x) for x in lock_limbo_ver.split(".")[:3]) >= (1, 0, 0)
+    assert tuple(int(x) for x in lock_limbo_ver.split(".")[:3]) >= (2, 0, 0)
     assert lock_limbo_ver == base_limbo_ver
     assert lock_data["packages"]["limbo-audit"]["stage"] == AVERYCORP_SUITE_REGISTRY[-1].stage
     assert lock_data["packages"]["limbo-audit"]["status"] == "PASS"
@@ -349,7 +351,7 @@ def test_open_core_and_superset_limbo_audit_baseline_lock_compatibility(
     def _superset_run_audit(seed: int = 42) -> AuditReport:
         return AuditReport(
             package="limbo-audit",
-            version="1.9.1",
+            version="2.1.0",
             suite=SUITE_II_NAME,
             stage_role=baseline_limbo["stage_role"],
             status="PASS",

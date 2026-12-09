@@ -221,10 +221,10 @@
     "limbo-audit": {
       "name": "limbo-audit",
       "package": "limbo-audit",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "suite": "Suite II: Scientific Identifiability & Null-Audit Suite",
       "suite_id": "2",
-      "stage": "Suite II: Zero-Phantom Citation, Numerical Consistency, Statistical/GRIM & Release-Artifact Provenance Gate (v1.0.0)",
+      "stage": "Suite II: Zero-Phantom Citation, Numerical Consistency, Statistical/GRIM, AI-ism Prose Hygiene & Release-Artifact Provenance Gate (v2.0.0)",
       "stage_role": "Suite II: Zero-Phantom Citation, Numerical Traceability & Epistemic Null-Audit Gate",
       "module": "limbo_audit.audit",
       "cli": "limbo-audit",
@@ -239,7 +239,8 @@
         "traced_numbers_ratio": 1.0,
         "adversarial_fault_recall": 1.0,
         "self_citation_fraction": 0.051,
-        "statcheck_trap_recall": 1.0
+        "statcheck_trap_recall": 1.0,
+        "aiism_trap_recall": 1.0
       },
       "thresholds": {
         "max_phantom_citations": 0,
@@ -248,11 +249,12 @@
         "min_adversarial_fault_recall": 1.0,
         "max_self_citation_fraction": 0.15,
         "min_statcheck_trap_recall": 1.0,
+        "min_aiism_trap_recall": 1.0,
         "consistency_rtol": 0.0001,
         "consistency_atol": 0.0001
       },
       "seed": 42,
-      "report_sha256": "94800629b83c6d2dafd2d0e5e3ebce5d861dd80a178651d7a00e26f638da9ec1"
+      "report_sha256": "d4fd14822cb74c69ef5a487c203b76197a34f4f65f50be67c47f240c09565020"
     }
   }
 }
