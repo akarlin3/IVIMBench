@@ -3,10 +3,13 @@
 **Extensible quantitative-MRI uncertainty calibration, anomalous fractional-order diffusion identifiability, acquisition-design, scan–rescan repeatability, model-misspecification, and closed-loop adaptive radiotherapy benchmark suite for IVIM diffusion MRI.**
 
 [![CI](https://github.com/akarlin3/IVIMBench/actions/workflows/ci.yml/badge.svg)](https://github.com/akarlin3/IVIMBench/actions/workflows/ci.yml)
+[![Docs](https://github.com/akarlin3/IVIMBench/actions/workflows/docs.yml/badge.svg)](https://akarlin3.github.io/IVIMBench/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Typed: PEP 561](https://img.shields.io/badge/typing-PEP%20561-informational.svg)](src/ivimbench/py.typed)
-[![Version 1.5.0](https://img.shields.io/badge/version-1.5.0-green.svg)](pyproject.toml)
+[![Version 1.6.0](https://img.shields.io/badge/version-1.6.0-green.svg)](pyproject.toml)
+
+> **Documentation & Live Demo:** [Documentation Hub (`akarlin3.github.io/IVIMBench`)](https://akarlin3.github.io/IVIMBench/) · [Interactive IVIM UQ Sandbox (`demo.averynik.org`)](https://demo.averynik.org)
 
 `IVIMBench` provides a unified, zero-PHI, purely NumPy/SciPy/Pandas benchmark platform for intravoxel incoherent motion (IVIM) and anomalous fractional-order diffusion MRI:
 
