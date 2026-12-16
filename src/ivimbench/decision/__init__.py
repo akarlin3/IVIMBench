@@ -1,9 +1,9 @@
 """Decision-theoretic utility regret, Value of Information, sequential stopping, and domain-shift safeguards."""
 
 from .voi import (  # noqa: I001
+    DecisionCalibrationGapReport,
     DecisionVoIReport,
     DomainShiftReport,
-    MinosCalibrationGapReport,
     check_domain_shift,
     compare_decision_calibration,
     compute_decision_calibration_gap,
@@ -17,9 +17,9 @@ from ..closed_loop.sentinel_stopping import (
 from .audit import run_decision_audit
 
 __all__ = [
+    "DecisionCalibrationGapReport",
     "DecisionVoIReport",
     "DomainShiftReport",
-    "MinosCalibrationGapReport",
     "SentinelStoppingReport",
     "infer_exceedance_probability",
     "evaluate_decision_voi",

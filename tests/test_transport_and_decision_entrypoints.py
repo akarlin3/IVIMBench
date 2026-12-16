@@ -1,4 +1,4 @@
-"""Tests for domain-agnostic ivimbench.transport (levy-wall) and ivimbench.decision (minos-gate) entrypoints."""
+"""Tests for domain-agnostic ivimbench.transport (levy-wall) and ivimbench.decision (decision-gate) entrypoints."""
 
 from __future__ import annotations
 
@@ -11,13 +11,13 @@ import pytest
 import ivimbench
 from ivimbench.audit import AuditAttestation, AuditReport
 from ivimbench.decision import (
-    MinosCalibrationGapReport,
+    DecisionCalibrationGapReport,
     SentinelStoppingReport,
     compute_decision_calibration_gap,
     evaluate_regret_vs_coverage_stopping,
     run_decision_audit,
 )
-from ivimbench.decision.cli import main as minos_gate_main
+from ivimbench.decision.cli import main as decision_gate_main
 from ivimbench.transport import (
     DEFAULT_Q_GRID,
     FractionalTransportCRLB,
@@ -33,7 +33,7 @@ from ivimbench.transport import (
 from ivimbench.transport.cli import main as levy_wall_main
 
 
-def test_transport_domain_agnostic_physics_and_procrustes() -> None:
+def test_transport_domain_agnostic_physics_and_misspecification() -> None:
     q = np.asarray(DEFAULT_Q_GRID, dtype=np.float64)
 
     # Continuity limit: alpha = 1.0 equals exact mono-exponential
@@ -69,7 +69,7 @@ def test_transport_domain_agnostic_physics_and_procrustes() -> None:
     assert len(wall.dataframe) == 4
     assert "crlb_cv_alpha" in wall.dataframe.columns
 
-    # Procrustes conditional coverage aliasing under continuous gamma dispersion
+    # Misspecification conditional coverage aliasing under continuous gamma dispersion
     proc = probe_misspecification_conditional_aliasing(
         q, family="dispersion_gamma", snr=40.0, seed=42, n_samples=300
     )
@@ -118,14 +118,14 @@ def test_levy_wall_cli_subcommands(capsys: pytest.CaptureFixture[str]) -> None:
     assert len(out_wall["records"]) == 4
 
     rc_proc = levy_wall_main(
-        ["procrustes-check", "--family", "dispersion_gamma", "--n-samples", "240", "--json"]
+        ["misspec-check", "--family", "dispersion_gamma", "--n-samples", "240", "--json"]
     )
     out_proc = json.loads(capsys.readouterr().out)
     assert rc_proc == 0
     assert out_proc["aliasing_detected"] is True
 
 
-def test_decision_domain_agnostic_api_and_minos_gate_cli(
+def test_decision_domain_agnostic_api_and_decision_gate_cli(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     rng = np.random.Generator(np.random.PCG64(42))
@@ -140,7 +140,7 @@ def test_decision_domain_agnostic_api_and_minos_gate_cli(
         threshold_grid=np.linspace(0.25, 3.0, 111),
         seed=42,
     )
-    assert isinstance(gap_rep, MinosCalibrationGapReport)
+    assert isinstance(gap_rep, DecisionCalibrationGapReport)
     assert np.isclose(gap_rep.gap, gap_rep.tau_star - gap_rep.tau_stat)
     assert gap_rep.loss_at_tau_star <= gap_rep.loss_at_tau_stat + 1e-12
 
@@ -164,19 +164,19 @@ def test_decision_domain_agnostic_api_and_minos_gate_cli(
     assert aud1.attestation is not None and aud2.attestation is not None
     assert aud1.attestation.report_sha256 == aud2.attestation.report_sha256
 
-    # minos-gate CLI subcommands
-    rc_aud = minos_gate_main(["audit", "--json", "--seed", "42"])
+    # decision-gate CLI subcommands
+    rc_aud = decision_gate_main(["audit", "--json", "--seed", "42"])
     out_aud = json.loads(capsys.readouterr().out)
     assert rc_aud == 0
-    assert out_aud["package"] == "minos-gate"
+    assert out_aud["package"] == "decision-gate"
     assert out_aud["status"] == "PASS"
 
-    rc_gap = minos_gate_main(["gap-demo", "--cost-asymmetry", "3.0", "--json"])
+    rc_gap = decision_gate_main(["gap-demo", "--cost-asymmetry", "3.0", "--json"])
     out_gap = json.loads(capsys.readouterr().out)
     assert rc_gap == 0
     assert "gap" in out_gap and "value_of_calibration" in out_gap
 
-    rc_sent = minos_gate_main(["sentinel-stopping", "--n-boot", "80", "--json"])
+    rc_sent = decision_gate_main(["sentinel-stopping", "--n-boot", "80", "--json"])
     out_sent = json.loads(capsys.readouterr().out)
     assert rc_sent == 0
     assert "stopping_fraction_gap" in out_sent
@@ -195,4 +195,4 @@ def test_four_console_script_entrypoints_registered() -> None:
     assert eps["ivimbench"] == "ivimbench.cli:main"
     assert eps["averycorp-suite"] == "ivimbench.cli:suite_main"
     assert eps["levy-wall"] == "ivimbench.transport.cli:main"
-    assert eps["minos-gate"] == "ivimbench.decision.cli:main"
+    assert eps["decision-gate"] == "ivimbench.decision.cli:main"

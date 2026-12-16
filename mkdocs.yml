@@ -1,5 +1,5 @@
-site_name: IVIMBench
-site_description: Quantitative-MRI uncertainty calibration, D* identifiability, acquisition-design, repeatability, and clinical decision-utility benchmark suite for IVIM diffusion MRI.
+site_name: IVIM Quantitative-MRI Suite
+site_description: Unified documentation for sextant-ivim, conformal-ivim, and ivimbench in quantitative IVIM diffusion MRI.
 site_author: Avery Karlin
 site_url: https://akarlin3.github.io/IVIMBench/
 repo_url: https://github.com/akarlin3/IVIMBench
@@ -8,18 +8,18 @@ repo_name: akarlin3/IVIMBench
 theme:
   name: material
   palette:
-    - scheme: slate
-      primary: custom
-      accent: amber
-      toggle:
-        icon: material/brightness-4
-        name: Switch to light mode
     - scheme: default
-      primary: custom
+      primary: indigo
       accent: amber
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
   features:
     - navigation.tabs
     - navigation.top
@@ -62,9 +62,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - Tutorials:
-      - "Diagnosing D* Boundary-Railing": tutorials/boundary_railing.md
-      - "Benchmarking Estimators on OSIPI TF2.4": tutorials/osipi_benchmark.md
-  - Ecosystem: ecosystem.md
+  - "Tutorial 1: Diagnosing D* Boundary-Railing": tutorials/boundary-railing.md
+  - "Tutorial 2: Conformal Intervals & 2D Multi-Echo Rescue": tutorials/conformal-intervals.md
+  - "Tutorial 3: Label-Free Deployment Shift Monitoring": tutorials/shift-monitoring.md
   - API Reference: api.md
-  - Interactive Sandbox: https://demo.averynik.org

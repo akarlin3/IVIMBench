@@ -1,4 +1,4 @@
-"""Forge 1.5T MR-Linac 7 MV FFF photon spectrum, Electron Return Effect (ERE), and MC floor physics.
+"""1.5T MR-Linac 7 MV FFF photon spectrum, Electron Return Effect (ERE), and MC floor physics.
 
 Implements clean-room, publication-independent MR-guided radiotherapy physics
 mechanics for Elekta Unity-class 1.5T transverse magnetic-field systems:
@@ -41,7 +41,7 @@ __all__ = [
 UNITY_ERE_REFERENCE_BAND_PCT: tuple[float, float] = (15.4, 17.9)
 UNITY_ERE_TOLERANCE_PCT: float = 3.0
 
-# Forge integer phantom material tag -> physical density (g/cm^3)
+# Integer phantom material tag -> physical density (g/cm^3)
 _MATERIAL_TAG_DENSITIES: dict[int, float] = {
     0: 0.0012,  # G4_AIR
     1: 0.26,    # G4_LUNG_ICRP
@@ -162,7 +162,7 @@ def generate_unity_7mv_fff_spectrum(
 
 
 def _resolve_density_grid(density_mask_3d: np.ndarray) -> np.ndarray:
-    """Convert boolean mask, Forge integer material tags, or density g/cm^3 to physical density."""
+    """Convert boolean mask, integer material tags, or density g/cm^3 to physical density."""
     arr = np.asarray(density_mask_3d)
     if arr.dtype == bool:
         return np.where(arr, 1.0, 0.0012).astype(np.float64)
@@ -463,7 +463,7 @@ class MCSimulationFloorReport:
         gx, gy, gz = self.voxels_per_case
         r_lo, r_hi = self.ere_reference_band_pct
         lines = [
-            "| Forge 1.5T MR-Linac Metric | Value | Reference / Gate |",
+            "| 1.5T MR-Linac Metric | Value | Reference / Gate |",
             "| :--- | ---: | :--- |",
             f"| Beam Modality & Spectrum | 7 MV FFF (`gamma`) | `zero_proton_contamination={self.photon_purity_verified}` |",
             f"| Dataset Scale (`n_cases`) | {self.n_cases:,} | Grid `{gx}x{gy}x{gz}`, `{self.histories_per_case:,}` hist/case |",

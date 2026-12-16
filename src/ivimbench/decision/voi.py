@@ -31,9 +31,9 @@ from ..protocols import AcquisitionProtocol, resolve_bvalues
 from ..runner import _sanitize_json, dataframe_to_latex, dataframe_to_markdown
 
 __all__ = [
+    "DecisionCalibrationGapReport",
     "DecisionVoIReport",
     "DomainShiftReport",
-    "MinosCalibrationGapReport",
     "infer_exceedance_probability",
     "evaluate_decision_voi",
     "compare_decision_calibration",
@@ -607,8 +607,8 @@ def _mann_whitney_auc(scores_ref: np.ndarray, scores_shift: np.ndarray) -> float
 
 
 @dataclass(frozen=True)
-class MinosCalibrationGapReport:
-    """Structured report for the *Minos* Decision–Calibration Gap (:math:`G = \\tau^* - \\tau_{\\text{stat}}`)."""
+class DecisionCalibrationGapReport:
+    """Structured report for the Decision–Calibration Gap (:math:`G = \\tau^* - \\tau_{\\text{stat}}`)."""
 
     status: str
     verdict: str
@@ -672,8 +672,8 @@ def compute_decision_calibration_gap(
     bvalues: str | AcquisitionProtocol | Sequence[float] | np.ndarray = "osipi",
     snr: float = 30.0,
     seed: int = DEFAULT_SEED,
-) -> MinosCalibrationGapReport:
-    """Solve for statistical scale ``tau_stat`` vs utility-optimal decision scale ``tau_star`` (*Minos*).
+) -> DecisionCalibrationGapReport:
+    """Solve for statistical scale ``tau_stat`` vs utility-optimal decision scale ``tau_star``.
 
     Evaluates scaled confidence intervals ``[m_hat - tau * h_L, m_hat + tau * h_R]`` across
     ``threshold_grid`` under asymmetric clinical treat/spare/escalate loss with false-negative
@@ -885,11 +885,11 @@ def compute_decision_calibration_gap(
 
     status = "PASS" if (obs_auc >= 0.75 and 0.35 <= hid_auc <= 0.65) else "WARN"
     verdict = (
-        f"MINOS_GAP_QUANTIFIED: tau_stat={tau_stat:.3f}, tau*={tau_star:.3f}, "
+        f"DECISION_GAP_QUANTIFIED: tau_stat={tau_stat:.3f}, tau*={tau_star:.3f}, "
         f"G={gap:+.3f} (lambda={lam:.2f}); VoC={voc:.4f}, VoTG={votg:.4f}; "
         f"observable-shift AUC={obs_auc:.3f} vs hidden-truth-shift AUC={hid_auc:.3f}."
     )
-    return MinosCalibrationGapReport(
+    return DecisionCalibrationGapReport(
         status=status,
         verdict=verdict,
         cost_asymmetry=lam,

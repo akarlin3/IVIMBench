@@ -78,7 +78,8 @@ def test_suite_registry_7_packages_and_limbo_audit_spec() -> None:
 def test_pyproject_suite_optional_dependencies() -> None:
     pyproject_path = REPO_ROOT / "pyproject.toml"
     raw_text = pyproject_path.read_text(encoding="utf-8")
-    assert "limbo-audit @ git+https://github.com/akarlin3/limboAudit.git" in raw_text
+    assert "git+" not in raw_text
+    assert "limbo-audit>=2.0.0" in raw_text
 
     try:
         import tomllib  # type: ignore[import-not-found]
@@ -88,11 +89,11 @@ def test_pyproject_suite_optional_dependencies() -> None:
     if tomllib is not None:
         parsed = tomllib.loads(raw_text)
         suite_deps = parsed["project"]["optional-dependencies"]["suite"]
-        assert "limbo-audit @ git+https://github.com/akarlin3/limboAudit.git" in suite_deps
-        assert "conformal-ivim @ git+https://github.com/akarlin3/conformalIVIM.git" in suite_deps
-        assert "weak-sindy @ git+https://github.com/akarlin3/weakSINDY.git" in suite_deps
-        assert "chimera-anneal @ git+https://github.com/akarlin3/chimeraAnneal.git" in suite_deps
-        assert "proteus-mine @ git+https://github.com/akarlin3/proteusMine.git" in suite_deps
+        assert "limbo-audit>=2.0.0" in suite_deps
+        assert "conformal-ivim>=1.3.0" in suite_deps
+        assert "weak-sindy>=1.2.0" in suite_deps
+        assert "chimera-anneal>=1.0.0" in suite_deps
+        assert "proteus-mine>=1.0.0" in suite_deps
         assert len(suite_deps) == 5
 
 
@@ -296,6 +297,8 @@ def test_cli_suite_audit_subcommand(
     for mod_prefix in (
         "sextant_core",
         "sextant_core.audit",
+        "sextant_ivim",
+        "sextant_ivim.audit",
         "conformal_ivim",
         "conformal_ivim.audit",
         "weaksindy",

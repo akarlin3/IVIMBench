@@ -102,9 +102,9 @@ from .closed_loop import (
     verify_photon_beam_purity,
 )
 from .decision import (
+    DecisionCalibrationGapReport,
     DecisionVoIReport,
     DomainShiftReport,
-    MinosCalibrationGapReport,
     check_domain_shift,
     compare_decision_calibration,
     compute_decision_calibration_gap,
@@ -209,12 +209,12 @@ from .transport import (
     stretched_exponential_decay,
 )
 from .vis import (
+    plot_acquisition_pareto_frontier,
     plot_calibration_curves,
     plot_dro_slice_montage,
     plot_misspecification_aliasing,
     plot_reliability_and_terciles,
     plot_tercile_coverage,
-    plot_vernier_pareto_frontier,
 )
 
 __all__ = [
@@ -332,7 +332,7 @@ __all__ = [
     "evaluate_repeatability",
     "DecisionVoIReport",
     "DomainShiftReport",
-    "MinosCalibrationGapReport",
+    "DecisionCalibrationGapReport",
     "check_domain_shift",
     "compare_decision_calibration",
     "compute_decision_calibration_gap",
@@ -341,7 +341,7 @@ __all__ = [
     "plot_tercile_coverage",
     "plot_reliability_and_terciles",
     "plot_misspecification_aliasing",
-    "plot_vernier_pareto_frontier",
+    "plot_acquisition_pareto_frontier",
     "plot_dro_slice_montage",
     "BIDSExportResult",
     "write_nifti1",

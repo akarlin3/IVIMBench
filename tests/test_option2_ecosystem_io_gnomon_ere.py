@@ -2,8 +2,8 @@
 1. License-safe cross-package `Trust -> Value -> Action` bridge (`avery_stack.py`)
 2. Volumetric 3D/4D NIfTI & DICOM clinical image I/O (`io/volumes.py`)
 3. `Gnomon` clean-room reproduce-or-refute verification harness (`gnomon/`)
-4. `Forge` 1.5T MR-Linac 7 MV FFF & Electron Return Effect (ERE) physics (`closed_loop/ere_forge.py`)
-5. CLI subcommands (`pipeline`, `fit-volume`, `reproduce-gnomon`, `forge-ere-check`)
+4. 1.5T MR-Linac 7 MV FFF & Electron Return Effect (ERE) physics (`closed_loop/mr_linac_ere.py`)
+5. CLI subcommands (`pipeline`, `fit-volume`, `reproduce-gnomon`, `mrlinac-ere-check`)
 """
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ def test_pyproject_license_boundary_and_version() -> None:
     assert "nibabel>=5.0" in pyproject_text
     assert "pydicom>=2.4" in pyproject_text
     assert "conformal-ivim>=1.3.0" in pyproject_text
-    # Strict MIT boundary: AGPL-3.0 sextant-core / sextant-ivim must NEVER appear in pyproject.toml
+    # Optional runtime plugin boundary: sextant-ivim is dynamically discovered, not a hard dependency
     assert "sextant-core" not in pyproject_text
     assert "sextant-ivim" not in pyproject_text
     assert "sextant_core" not in pyproject_text
@@ -411,9 +411,9 @@ def test_gnomon_cleanroom_audit_targets_and_sd_separation() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Part 3B: Forge 1.5T MR-Linac 7 MV FFF & Electron Return Effect (ERE) Physics
+# Part 3B: 1.5T MR-Linac 7 MV FFF & Electron Return Effect (ERE) Physics
 # --------------------------------------------------------------------------- #
-def test_forge_7mv_fff_spectrum_and_ere_boundary_physics() -> None:
+def test_mrlinac_7mv_fff_spectrum_and_ere_boundary_physics() -> None:
     spec = generate_unity_7mv_fff_spectrum(n_bins=64)
     assert spec.n_bins == 64
     assert spec.particle == "gamma"
@@ -506,7 +506,7 @@ def test_closed_loop_twins_with_mr_linac_ere_toggle() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Part 4: CLI Subcommands (`pipeline`, `fit-volume`, `reproduce-gnomon`, `forge-ere-check`)
+# Part 4: CLI Subcommands (`pipeline`, `fit-volume`, `reproduce-gnomon`, `mrlinac-ere-check`)
 # --------------------------------------------------------------------------- #
 def test_v140_cli_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     pipe_dir = tmp_path / "cli_pipe"
@@ -553,7 +553,7 @@ def test_v140_cli_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str]
     out3 = json.loads(capsys.readouterr().out)
     assert out3["overall_status"] == "PASS"
 
-    rc4 = cli_main(["forge-ere-check", "--json"])
+    rc4 = cli_main(["mrlinac-ere-check", "--json"])
     assert rc4 == 0
     out4 = json.loads(capsys.readouterr().out)
     assert out4["qa_status"] == "PASS"

@@ -20,7 +20,7 @@ Supports:
   (with ``--demo-volume`` synthetic 3D DRO round-trip mode).
 - ``ivimbench reproduce-gnomon``: Clean-room reproduce-or-refute audit against
   pinned ``GNOMON_TARGETS``.
-- ``ivimbench forge-ere-check``: 1.5T MR-Linac 7 MV FFF photon purity, Electron
+- ``ivimbench mrlinac-ere-check``: 1.5T MR-Linac 7 MV FFF photon purity, Electron
   Return Effect (ERE) boundary perturbation, and MC simulation floor QA check.
 """
 
@@ -48,13 +48,13 @@ from .audit import (
     write_audit_lock,
 )
 from .bridges.avery_stack import run_trust_value_action_pipeline
-from .closed_loop.ere_forge import (
+from .closed_loop.loop import compare_closed_loop_policies
+from .closed_loop.mr_linac_ere import (
     compute_ere_boundary_perturbation,
     estimate_mc_simulation_floor,
     generate_unity_7mv_fff_spectrum,
     verify_photon_beam_purity,
 )
-from .closed_loop.loop import compare_closed_loop_policies
 from .closed_loop.sentinel_stopping import evaluate_regret_vs_coverage_stopping
 from .decision.voi import (
     check_domain_shift,
@@ -569,17 +569,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_gnom.add_argument("--json", action="store_true", help="Emit structured JSON instead of summary table.")
     p_gnom.set_defaults(func=_cmd_reproduce_gnomon)
 
-    # 10. ivimbench forge-ere-check
+    # 10. ivimbench mrlinac-ere-check
     p_ere = sub.add_parser(
-        "forge-ere-check",
-        help="Run the Forge 7 MV FFF 1.5T MR-Linac ERE boundary dose perturbation & photon-purity QA check.",
+        "mrlinac-ere-check",
+        help="Run the 7 MV FFF 1.5T MR-Linac ERE boundary dose perturbation & photon-purity QA check.",
     )
     p_ere.add_argument("--b-field", type=float, default=1.5, help="Transverse magnetic field in Tesla (default: 1.5).")
     p_ere.add_argument("--n-bins", type=int, default=64, help="Energy spectrum bins (default: 64).")
     p_ere.add_argument("--n-cases", type=int, default=10000, help="MC benchmark case count (default: 10000).")
     p_ere.add_argument("--out", type=str, default=None, help="Optional output directory for QA JSON.")
     p_ere.add_argument("--json", action="store_true", help="Emit structured JSON instead of QA summary.")
-    p_ere.set_defaults(func=_cmd_forge_ere_check)
+    p_ere.set_defaults(func=_cmd_mrlinac_ere_check)
 
     # 11. ivimbench audit
     p_audit = sub.add_parser(
@@ -699,24 +699,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_slicer.add_argument("--json", action="store_true", help="Emit JSON manifest to stdout.")
     p_slicer.set_defaults(func=_cmd_export_slicer)
 
-    # 15. ivimbench minos-gap
-    p_minos = sub.add_parser(
-        "minos-gap",
-        help="Quantify the Minos decision-calibration gap G = tau* - tau_stat, VoC, VoTG, and Sentinel stopping rules.",
+    # 15. ivimbench decision-gap
+    p_dec = sub.add_parser(
+        "decision-gap",
+        help="Quantify the decision-calibration gap G = tau* - tau_stat, VoC, VoTG, and sequential stopping rules.",
     )
-    p_minos.add_argument("--cost-asymmetry", type=float, default=3.0, help="FN-to-FP cost asymmetry lambda (default: 3.0).")
-    p_minos.add_argument("--alpha", type=float, default=0.10, help="Nominal miscoverage rate alpha (default: 0.10).")
-    p_minos.add_argument("--protocol", type=str, default="osipi", help="Acquisition protocol key (default: 'osipi').")
-    p_minos.add_argument("--snr", type=float, default=30.0, help="Nominal b=0 SNR (default: 30.0).")
-    p_minos.add_argument(
+    p_dec.add_argument("--cost-asymmetry", type=float, default=3.0, help="FN-to-FP cost asymmetry lambda (default: 3.0).")
+    p_dec.add_argument("--alpha", type=float, default=0.10, help="Nominal miscoverage rate alpha (default: 0.10).")
+    p_dec.add_argument("--protocol", type=str, default="osipi", help="Acquisition protocol key (default: 'osipi').")
+    p_dec.add_argument("--snr", type=float, default=30.0, help="Nominal b=0 SNR (default: 30.0).")
+    p_dec.add_argument(
         "--include-sentinel",
         action="store_true",
-        help="Also evaluate Sentinel regret-vs-coverage stopping rules alongside Minos.",
+        help="Also evaluate regret-vs-coverage sequential stopping rules alongside the decision gap.",
     )
-    p_minos.add_argument("--seed", type=int, default=42, help="Deterministic PCG64 seed (default: 42).")
-    p_minos.add_argument("--out", type=str, default=None, help="Optional output directory for Minos JSON report.")
-    p_minos.add_argument("--json", action="store_true", help="Emit structured JSON instead of summary text.")
-    p_minos.set_defaults(func=_cmd_minos_gap)
+    p_dec.add_argument("--seed", type=int, default=42, help="Deterministic PCG64 seed (default: 42).")
+    p_dec.add_argument("--out", type=str, default=None, help="Optional output directory for decision-gap JSON report.")
+    p_dec.add_argument("--json", action="store_true", help="Emit structured JSON instead of summary text.")
+    p_dec.set_defaults(func=_cmd_decision_gap)
 
     # 16. ivimbench suite-audit (mirrored by `averycorp-suite`)
     p_suite = sub.add_parser(
@@ -1034,7 +1034,7 @@ def _cmd_reproduce_gnomon(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_forge_ere_check(args: argparse.Namespace) -> int:
+def _cmd_mrlinac_ere_check(args: argparse.Namespace) -> int:
     spec = generate_unity_7mv_fff_spectrum(n_bins=int(args.n_bins))
     purity = verify_photon_beam_purity([spec.particle] * int(args.n_cases))
 
@@ -1081,7 +1081,7 @@ def _cmd_forge_ere_check(args: argparse.Namespace) -> int:
     if args.out:
         out_dir = Path(args.out)
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "forge_ere_qa.json").write_text(
+        (out_dir / "mrlinac_ere_qa.json").write_text(
             json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
 
@@ -1090,7 +1090,7 @@ def _cmd_forge_ere_check(args: argparse.Namespace) -> int:
         return 0
 
     print(
-        f"=== IVIMBench v{__version__} Forge 1.5T MR-Linac 7 MV FFF & ERE QA Check -> "
+        f"=== IVIMBench v{__version__} 1.5T MR-Linac 7 MV FFF & ERE QA Check -> "
         f"{payload['qa_status']} ==="
     )
     print(
@@ -1250,16 +1250,16 @@ def _cmd_export_slicer(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_minos_gap(args: argparse.Namespace) -> int:
+def _cmd_decision_gap(args: argparse.Namespace) -> int:
     seed = int(args.seed)
-    minos_rep = compute_decision_calibration_gap(
+    gap_rep = compute_decision_calibration_gap(
         cost_asymmetry=float(args.cost_asymmetry),
         alpha=float(args.alpha),
         bvalues=args.protocol,
         snr=float(args.snr),
         seed=seed,
     )
-    payload: dict[str, object] = minos_rep.to_dict()
+    payload: dict[str, object] = gap_rep.to_dict()
     if getattr(args, "include_sentinel", False):
         sentinel_rep = evaluate_regret_vs_coverage_stopping(seed=seed)
         payload["sentinel_stopping"] = sentinel_rep.to_dict()
@@ -1267,7 +1267,7 @@ def _cmd_minos_gap(args: argparse.Namespace) -> int:
     if args.out:
         out_dir = Path(args.out)
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "minos_gap_report.json").write_text(
+        (out_dir / "decision_gap_report.json").write_text(
             json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
 
@@ -1275,20 +1275,20 @@ def _cmd_minos_gap(args: argparse.Namespace) -> int:
         print(json.dumps(payload, indent=2, sort_keys=True))
         return 0
 
-    print(f"=== IVIMBench v{__version__} Minos Decision-Calibration Gap -> {minos_rep.status} ===")
-    print(f"  {minos_rep.verdict}")
+    print(f"=== IVIMBench v{__version__} Decision-Calibration Gap -> {gap_rep.status} ===")
+    print(f"  {gap_rep.verdict}")
     print(
-        f"  - tau_stat = {minos_rep.tau_stat:.3f} (cov={minos_rep.coverage_at_tau_stat:.3f}) | "
-        f"tau* = {minos_rep.tau_star:.3f} (cov={minos_rep.coverage_at_tau_star:.3f}) | "
-        f"Gap G = {minos_rep.gap:+.3f}"
+        f"  - tau_stat = {gap_rep.tau_stat:.3f} (cov={gap_rep.coverage_at_tau_stat:.3f}) | "
+        f"tau* = {gap_rep.tau_star:.3f} (cov={gap_rep.coverage_at_tau_star:.3f}) | "
+        f"Gap G = {gap_rep.gap:+.3f}"
     )
     print(
-        f"  - Value of Calibration (VoC) = {minos_rep.value_of_calibration:.4f} | "
-        f"Value of Trust-Gate (VoTG) = {minos_rep.value_of_trust_gate:.4f}"
+        f"  - Value of Calibration (VoC) = {gap_rep.value_of_calibration:.4f} | "
+        f"Value of Trust-Gate (VoTG) = {gap_rep.value_of_trust_gate:.4f}"
     )
     print(
-        f"  - Shift Observability Separation: Observable AUC = {minos_rep.observable_shift_auc:.3f} "
-        f"vs. Hidden-Truth AUC = {minos_rep.hidden_truth_shift_auc:.3f}"
+        f"  - Shift Observability Separation: Observable AUC = {gap_rep.observable_shift_auc:.3f} "
+        f"vs. Hidden-Truth AUC = {gap_rep.hidden_truth_shift_auc:.3f}"
     )
     if "sentinel_stopping" in payload:
         st = payload["sentinel_stopping"]

@@ -2,7 +2,7 @@
 
 Orchestrates the 7-package AveryCorp scientific software catalog across two suites:
 - **Suite I: Clinical Quantitative-MRI Trust Spine** (3 stages):
-  1. ``sextant-ivim`` (``sextant_core.audit``, AGPL-3.0-or-later, dynamic runtime discovery only)
+  1. ``sextant-ivim`` (``sextant_ivim.audit``, MIT, optional runtime plugin)
   2. ``conformal-ivim`` (``conformal_ivim.audit``, MIT)
   3. ``ivimbench`` (``ivimbench.audit``, MIT)
 - **Suite II: Scientific Identifiability & Null-Audit Suite** (4 pillars):
@@ -115,10 +115,10 @@ AVERYCORP_SUITE_REGISTRY: tuple[SuitePackageSpec, ...] = (
         name="sextant-ivim",
         suite=SUITE_I_NAME,
         suite_id="1",
-        module="sextant_core.audit",
+        module="sextant_ivim.audit",
         cli="sextant-ivim",
         repo="akarlin3/sextantIVIM",
-        license="AGPL-3.0-or-later",
+        license="MIT",
         stage="Stage 1: Forward NLLS Fitting, Fisher CRLB & Assumption-Free D* Boundary-Railing Gate",
     ),
     SuitePackageSpec(
@@ -290,7 +290,7 @@ def _discover_git_commit(spec: SuitePackageSpec) -> str | None:
 
     dist_candidates = [spec.name]
     if spec.name == "sextant-ivim":
-        dist_candidates.insert(0, "sextant-core")
+        dist_candidates.append("sextant-core")
     for dist_name in dist_candidates:
         try:
             dist = importlib.metadata.distribution(dist_name)
@@ -408,7 +408,13 @@ def run_suite_audit(
     records: list[dict[str, Any]] = []
     for spec in specs:
         try:
-            mod = importlib.import_module(spec.module)
+            try:
+                mod = importlib.import_module(spec.module)
+            except ImportError:
+                if spec.name == "sextant-ivim":
+                    mod = importlib.import_module("sextant_core.audit")
+                else:
+                    raise
             raw_rep = mod.run_audit(seed=seed_int)
             core = _extract_core_audit_dict(raw_rep, spec, seed_int)
             digest = _canonical_sha256(core)
@@ -438,15 +444,15 @@ def run_suite_audit(
             )
         except ImportError:
             missing_status: SuiteStatusLiteral = "HALT" if strict else "SKIPPED"
-            if spec.license.startswith("AGPL"):
+            if spec.name == "sextant-ivim":
                 install_hint = (
-                    f"{spec.name} ({spec.module}) not installed; optional AGPL-3.0 runtime plugin "
-                    f"(install separately from https://github.com/{spec.repo})."
+                    f"{spec.name} ({spec.module}) not installed; optional MIT runtime plugin "
+                    f"(`pip install {spec.name}` or from https://github.com/{spec.repo})."
                 )
             else:
                 install_hint = (
-                    f"{spec.name} ({spec.module}) not installed; install `ivimbench[suite]` "
-                    f"or `git+https://github.com/{spec.repo}.git`."
+                    f"{spec.name} ({spec.module}) not installed; install `pip install {spec.name}` "
+                    "or `ivimbench[suite]`."
                 )
             records.append(
                 {

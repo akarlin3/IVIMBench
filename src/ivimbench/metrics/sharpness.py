@@ -1,7 +1,7 @@
 """Prediction interval sharpness, normalized width, and Cramér-Rao Lower Bound (CRLB) efficiency.
 
-Ported and unified from Caliper (``caliper.metrics``), Vernier (``vernier.crlb``),
-Gauge (``gauge.forward``), and Sextant (``sextant_core.calibration``):
+Ported and unified across the quantitative IVIM calibration, CRLB,
+and boundary-railing modules:
 - **Absolute width** (:func:`absolute_width`): Mean prediction interval width
   ``E[upper - lower]`` in physical parameter units.
 - **Normalized width** (:func:`normalized_width`): Interval width scaled by the

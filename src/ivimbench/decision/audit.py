@@ -1,4 +1,4 @@
-"""Standardized clean-room audit for domain-agnostic statistical decision theory & sequential stopping (``minos-gate``)."""
+"""Standardized clean-room audit for domain-agnostic statistical decision theory & sequential stopping (``decision-gate``)."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ __all__ = ["run_decision_audit"]
 
 
 def run_decision_audit(seed: int = 42) -> AuditReport:
-    """Run deterministic *Minos* calibration-gap & *Sentinel* sequential-stopping audit."""
+    """Run deterministic decision-calibration gap & sequential-stopping audit."""
     from ..audit import (
         SUITE_II_NAME,
         AuditAttestation,
@@ -59,19 +59,19 @@ def run_decision_audit(seed: int = 42) -> AuditReport:
     if loss_optimal and shift_honest and sent_rep.separation_gate_passed:
         status: StatusLiteral = "PASS"
         verdict = (
-            f"MINOS_SENTINEL_VERIFIED: G={gap_rep.gap:+.3f} (tau_stat={gap_rep.tau_stat:.3f}, "
+            f"DECISION_SENTINEL_VERIFIED: G={gap_rep.gap:+.3f} (tau_stat={gap_rep.tau_stat:.3f}, "
             f"tau*={gap_rep.tau_star:.3f}), VoC={gap_rep.value_of_calibration:.4f}, "
             f"VoTG={gap_rep.value_of_trust_gate:.4f}, AUC sep={auc_sep:+.3f}; "
             f"Sentinel F{sent_rep.coverage_stop_fraction} vs F{sent_rep.regret_stop_fraction}."
         )
     elif loss_optimal and shift_honest:
         status = "WARN"
-        verdict = "MINOS_VERIFIED_SENTINEL_EQUIVALENT: Minos gap & shift separation passed; Sentinel rules coincided."
+        verdict = "DECISION_VERIFIED_SENTINEL_EQUIVALENT: Decision gap & shift separation passed; Sentinel rules coincided."
     else:
         status = "HALT"
-        verdict = "MINOS_FAILURE: Decision utility optimality or shift-observability separation violated."
+        verdict = "DECISION_FAILURE: Decision utility optimality or shift-observability separation violated."
 
-    stage_role = "Domain-Agnostic Decision-Calibration Gap (Minos) & Sequential Stopping Gate (Sentinel)"
+    stage_role = "Domain-Agnostic Decision-Calibration Gap & Sequential Stopping Gate"
     metrics: dict[str, float | int | str | bool] = {
         "tau_stat": round(gap_rep.tau_stat, 6),
         "tau_star": round(gap_rep.tau_star, 6),
@@ -94,7 +94,7 @@ def run_decision_audit(seed: int = 42) -> AuditReport:
     att = AuditAttestation(
         input_sha256=compute_input_sha256(input_tensor),
         report_sha256=compute_report_sha256(
-            package="minos-gate",
+            package="decision-gate",
             version=__version__,
             suite=SUITE_II_NAME,
             stage_role=stage_role,
@@ -107,7 +107,7 @@ def run_decision_audit(seed: int = 42) -> AuditReport:
         platform_fingerprint=get_platform_fingerprint(),
     )
     return AuditReport(
-        package="minos-gate",
+        package="decision-gate",
         version=__version__,
         suite=SUITE_II_NAME,
         stage_role=stage_role,

@@ -1,4 +1,4 @@
-"""Domain-agnostic anomalous transport, stretched-exponential CRLB wall, and Procrustes misspecification API."""
+"""Domain-agnostic anomalous transport, stretched-exponential CRLB wall, and model-misspecification API."""
 
 from .core import (
     DEFAULT_Q_GRID,

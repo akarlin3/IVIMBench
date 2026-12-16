@@ -1,6 +1,8 @@
 name: Publish Release & PyPI
 
 on:
+  release:
+    types: [published]
   push:
     tags:
       - "v*"
@@ -36,6 +38,7 @@ jobs:
         run: |
           python -m venv /tmp/wheel-smoke
           /tmp/wheel-smoke/bin/pip install dist/*.whl
+          /tmp/wheel-smoke/bin/python -c "from ivimbench import BenchmarkSuite, generate_cohort, generate_dro; print('Wheel import OK')"
           /tmp/wheel-smoke/bin/ivimbench --version
           /tmp/wheel-smoke/bin/ivimbench demo
 
@@ -46,6 +49,7 @@ jobs:
           path: dist/*
 
       - name: Attach artifacts to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -59,7 +63,7 @@ jobs:
   pypi-publish:
     name: Publish to PyPI via OIDC Trusted Publishing
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     environment: pypi
     permissions:

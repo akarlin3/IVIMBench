@@ -1,6 +1,13 @@
 """Zero-scanner synthetic-twin closed-loop adaptive radiotherapy harness."""
 
-from .ere_forge import (
+from .loop import (
+    ClosedLoopComparisonReport,
+    ClosedLoopResult,
+    IntervalMode,
+    SyntheticTwinLoop,
+    compare_closed_loop_policies,
+)
+from .mr_linac_ere import (
     UNITY_ERE_REFERENCE_BAND_PCT,
     UNITY_ERE_TOLERANCE_PCT,
     EREBoundaryPerturbation,
@@ -10,13 +17,6 @@ from .ere_forge import (
     estimate_mc_simulation_floor,
     generate_unity_7mv_fff_spectrum,
     verify_photon_beam_purity,
-)
-from .loop import (
-    ClosedLoopComparisonReport,
-    ClosedLoopResult,
-    IntervalMode,
-    SyntheticTwinLoop,
-    compare_closed_loop_policies,
 )
 from .sentinel_stopping import (
     SentinelStoppingReport,

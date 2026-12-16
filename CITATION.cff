@@ -1,10 +1,8 @@
 cff-version: 1.2.0
 message: >-
-  If you use IVIMBench in your research, please cite this software and the open
-  IVIM standardization benchmarks listed under `references`. Companion IVIM
-  methodology manuscripts noted below are PRE-PUBLICATION (no publication DOI
-  yet); any Zenodo DOIs in their notes refer to software archives rather than
-  peer-reviewed journal articles.
+  If you use IVIMBench in your research, please cite this software, the
+  companion NMR in Biomedicine publication (doi:10.1002/nbm.70467), and the open
+  IVIM standardization benchmarks listed under `references`.
 title: "IVIMBench: Extensible quantitative-MRI uncertainty, acquisition-design, repeatability, and clinical decision-utility benchmark suite for IVIM diffusion MRI"
 abstract: >-
   IVIMBench is an extensible, open-source Python benchmark suite for quantitative
@@ -15,9 +13,9 @@ abstract: >-
   Cramér-Rao lower bound (CRLB) schedule optimization; non-bi-exponential model
   misspecification and Rician/non-central chi scan-rescan repeatability harnesses;
   clinical threshold decision-utility regret, second-order value-of-information
-  (VoI) pricing, and observable Mahalanobis domain-shift safeguards; and 2D/3D
-  anatomical Digital Reference Objects (liver, pancreas, breast) with spatial B1
-  and SNR inhomogeneity maps. All cohorts and phantoms are 100% synthetic,
+  (VoI) pricing, and observable domain-shift safeguards; and 2D/3D anatomical
+  Digital Reference Objects (liver, pancreas, breast) with spatial B1 and SNR
+  inhomogeneity maps. All cohorts and phantoms are 100% synthetic,
   deterministically seeded with PCG64, and PHI-free.
 type: software
 authors:
@@ -44,6 +42,20 @@ keywords:
   - OSIPI
   - benchmark
 references:
+  - type: article
+    title: >-
+      Boundary-railing of conventional NLLS fits as an assumption-free
+      pseudo-diffusion identifiability diagnostic in IVIM MRI: Quantifying
+      bound-pinned pseudo-diffusion failure modes across open human-abdominal
+      diffusion MRI cohorts
+    authors:
+      - given-names: Avery
+        family-names: Karlin
+        orcid: "https://orcid.org/0000-0003-3848-6782"
+    journal: "NMR in Biomedicine"
+    year: 2026
+    doi: "10.1002/nbm.70467"
+    url: "https://doi.org/10.1002/nbm.70467"
   - type: software
     title: "OSIPI Taskforce 2.4: IVIM-MRI Code Collection and Reference Digital Reference Object"
     authors:
@@ -151,26 +163,11 @@ references:
       Multi-center clinical breast DWI benchmark defining the standardized 4-b
       ACRIN 6698 schedule (0, 100, 600, 800 s/mm^2).
   - type: software
-    title: "Zenodo Software Archive for Companion Conformal IVIM UQ Codebase"
+    title: "conformalIVIM: Distribution-free conformal prediction intervals and label-free deployment monitoring for IVIM diffusion MRI"
     authors:
       - given-names: Avery
         family-names: Karlin
         orcid: "https://orcid.org/0000-0003-3848-6782"
     year: 2026
-    doi: "10.5281/zenodo.20686273"
-    notes: >-
-      Zenodo software archive associated with the PRE-PUBLICATION manuscript
-      "Distribution-Free Conformal Coverage for IVIM Parameter Maps, and the
-      Identifiability Wall in the Pseudo-Diffusion Compartment" (submitted, no
-      publication DOI yet).
-  - type: software
-    title: "Zenodo Software Archive for Companion IVIM Boundary-Railing & Calibration Codebase"
-    authors:
-      - given-names: Avery
-        family-names: Karlin
-        orcid: "https://orcid.org/0000-0003-3848-6782"
-    year: 2026
-    doi: "10.5281/zenodo.20649669"
-    notes: >-
-      Zenodo software archive associated with the PRE-PUBLICATION boundary-railing
-      and IVIM calibration work (submitted, no publication DOI yet).
+    doi: "10.5281/zenodo.20694662"
+    url: "https://doi.org/10.5281/zenodo.20694662"

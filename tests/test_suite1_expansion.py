@@ -190,9 +190,9 @@ def test_conformal_uq_and_shift_ood_delegation_and_fallback(
 
 
 # --------------------------------------------------------------------------- #
-# Axis 2: Minos Gap, Sentinel Stopping & Cryptographic AuditAttestation
+# Axis 2: Decision-Calibration Gap, Sentinel Stopping & Cryptographic AuditAttestation
 # --------------------------------------------------------------------------- #
-def test_minos_decision_calibration_gap_and_shift_separation() -> None:
+def test_decision_calibration_gap_and_shift_separation() -> None:
     rep = compute_decision_calibration_gap(cost_asymmetry=3.5, alpha=0.10, seed=42)
     assert rep.status == "PASS"
     assert rep.tau_stat > 0.0
@@ -355,12 +355,12 @@ def test_new_cli_subcommands_end_to_end(
     assert hasattr(ivimbench, "compute_decision_calibration_gap")
     assert hasattr(ivimbench, "evaluate_regret_vs_coverage_stopping")
 
-    # 1. ivimbench minos-gap --include-sentinel --json
-    rc_minos = cli_main(["minos-gap", "--include-sentinel", "--json"])
-    out_minos = json.loads(capsys.readouterr().out)
-    assert rc_minos == 0
-    assert "gap" in out_minos
-    assert "sentinel_stopping" in out_minos
+    # 1. ivimbench decision-gap --include-sentinel --json
+    rc_dec = cli_main(["decision-gap", "--include-sentinel", "--json"])
+    out_dec = json.loads(capsys.readouterr().out)
+    assert rc_dec == 0
+    assert "gap" in out_dec
+    assert "sentinel_stopping" in out_dec
 
     # 2. ivimbench export-slicer --demo-volume --out <dir> --json
     slicer_out = tmp_path / "cli_slicer_rt"

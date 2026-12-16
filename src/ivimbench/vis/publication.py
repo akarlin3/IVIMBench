@@ -1,4 +1,4 @@
-"""Publication diagnostic figures for misspecification aliasing, Vernier Pareto schedules, and DRO slices."""
+"""Publication diagnostic figures for misspecification aliasing, acquisition Pareto schedules, and DRO slices."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from .calibration import _require_matplotlib, _save_figure
 
 __all__ = [
     "plot_misspecification_aliasing",
-    "plot_vernier_pareto_frontier",
+    "plot_acquisition_pareto_frontier",
     "plot_dro_slice_montage",
 ]
 
@@ -103,7 +103,7 @@ def plot_misspecification_aliasing(
     dpi: int = 200,
     save_path: str | Path | None = None,
 ) -> tuple[Any, np.ndarray]:
-    """Plot Procrustes marginal vs. conditional coverage curves on tissue ``D`` across forward families.
+    """Plot marginal vs. conditional coverage curves on tissue ``D`` under forward-model misspecification.
 
     Separates apparent global/marginal coverage on slow tissue diffusion ``D`` from
     worst-tercile conditional coverage degradation across ``dispersion_gamma``,
@@ -204,7 +204,7 @@ def plot_misspecification_aliasing(
         ax.grid(alpha=0.3)
 
     ax_d.set_ylabel("Empirical coverage")
-    ax_d.set_title("(a) Procrustes Marginal vs. Conditional Coverage on Tissue D")
+    ax_d.set_title("(a) Misspecification Marginal vs. Conditional Coverage on Tissue D")
     ax_d.legend(fontsize=7.8, loc="lower left")
 
     ax_gap.set_title("(b) Compartment Aliasing: Tissue D vs. High-D* Tercile")
@@ -237,7 +237,7 @@ def _pareto_frontier_indices(delta_sharp: np.ndarray, delta_cond: np.ndarray) ->
     return front_idx[order]
 
 
-def plot_vernier_pareto_frontier(
+def plot_acquisition_pareto_frontier(
     scheme_results: Any,
     out_path: str | Path | None = None,
     *,
@@ -260,7 +260,7 @@ def plot_vernier_pareto_frontier(
     elif isinstance(scheme_results, Sequence):
         df = pd.DataFrame(list(scheme_results))
     else:
-        raise TypeError("Unsupported `scheme_results` input for `plot_vernier_pareto_frontier`.")
+        raise TypeError("Unsupported `scheme_results` input for `plot_acquisition_pareto_frontier`.")
 
     if df.empty:
         raise ValueError("`scheme_results` contains zero schedule rows.")
@@ -288,7 +288,7 @@ def plot_vernier_pareto_frontier(
     ax.axvline(0.0, linestyle=":", color="#666666", lw=1.1, alpha=0.75, label="Reference sharpness (Δsharp = 0)")
 
     is_opt_sched = np.array(
-        [("opt" in s.lower() or "vernier" in s.lower() or "cal" in s.lower()) for s in schemes],
+        [("opt" in s.lower() or "cal" in s.lower()) for s in schemes],
         dtype=bool,
     )
 
@@ -314,7 +314,7 @@ def plot_vernier_pareto_frontier(
             edgecolors="black",
             lw=0.9,
             zorder=5,
-            label="Optimized / Vernier schedules",
+            label="Optimized / calibration-aware schedules",
         )
 
     if front_idx.size >= 1:
@@ -342,7 +342,7 @@ def plot_vernier_pareto_frontier(
 
     ax.set_xlabel(r"Relative interval sharpness $\Delta_{\mathrm{sharp}}$ (lower = sharper)")
     ax.set_ylabel(r"High-$D^*$ conditional coverage gap $\Delta_{\mathrm{cond}}$ (0 = nominal)")
-    ax.set_title("Vernier Acquisition Pareto Frontier: Sharpness vs. High-D* Coverage")
+    ax.set_title("Acquisition Pareto Frontier: Sharpness vs. High-D* Coverage")
     ax.legend(fontsize=8.5, loc="best")
     ax.grid(alpha=0.32)
 

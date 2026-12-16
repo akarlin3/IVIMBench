@@ -29,7 +29,7 @@ from ..phantoms.synthetic import (
     ivim_biexp,
 )
 from ..protocols import AcquisitionProtocol, resolve_bvalues
-from .ere_forge import EREBoundaryPerturbation, compute_ere_boundary_perturbation
+from .mr_linac_ere import EREBoundaryPerturbation, compute_ere_boundary_perturbation
 
 __all__ = [
     "TwinScan",

@@ -2,14 +2,16 @@
 
 **Extensible quantitative-MRI uncertainty calibration, anomalous fractional-order diffusion identifiability, acquisition-design, scan–rescan repeatability, model-misspecification, and closed-loop adaptive radiotherapy benchmark suite for IVIM diffusion MRI.**
 
+[![PyPI version](https://img.shields.io/pypi/v/ivimbench.svg)](https://pypi.org/project/ivimbench/)
+[![Python 3.10 | 3.11 | 3.12](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](pyproject.toml)
 [![CI](https://github.com/akarlin3/IVIMBench/actions/workflows/ci.yml/badge.svg)](https://github.com/akarlin3/IVIMBench/actions/workflows/ci.yml)
 [![Docs](https://github.com/akarlin3/IVIMBench/actions/workflows/docs.yml/badge.svg)](https://akarlin3.github.io/IVIMBench/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Typed: PEP 561](https://img.shields.io/badge/typing-PEP%20561-informational.svg)](src/ivimbench/py.typed)
-[![Version 1.6.0](https://img.shields.io/badge/version-1.6.0-green.svg)](pyproject.toml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-demo.averynik.org-amber.svg)](https://demo.averynik.org/?mod=ivim)
 
-> **Documentation & Live Demo:** [Documentation Hub (`akarlin3.github.io/IVIMBench`)](https://akarlin3.github.io/IVIMBench/) · [Interactive IVIM UQ Sandbox (`demo.averynik.org`)](https://demo.averynik.org)
+> **Unified Docs & Interactive Demo:** [Documentation Hub (`akarlin3.github.io/IVIMBench`)](https://akarlin3.github.io/IVIMBench/) · [Interactive IVIM Explorer (`demo.averynik.org/?mod=ivim`)](https://demo.averynik.org/?mod=ivim)  
+> **Scenario Presets:** [Healthy Liver](https://demo.averynik.org/?mod=ivim&scenario=healthy_liver) · [High-$D^*$ Wall (Sparse $b$)](https://demo.averynik.org/?mod=ivim&scenario=high_dstar_wall) · [2D Multi-Echo Rescue](https://demo.averynik.org/?mod=ivim&scenario=multi_echo_rescue)
 
 `IVIMBench` provides a unified, zero-PHI, purely NumPy/SciPy/Pandas benchmark platform for intravoxel incoherent motion (IVIM) and anomalous fractional-order diffusion MRI:
 
@@ -19,40 +21,33 @@ All parameters use canonical physical MRI units across the entire library: diffu
 
 ---
 
-## AveryCorp Scientific Suites Architecture
+## Ecosystem Architecture (`Diagnose -> Calibrate -> Benchmark`)
 
-`IVIMBench` is **Stage 3** of the **AveryCorp Open Scientific Software Ecosystem**, sharing a standardized `AuditReport` diagnostic schema (`ivimbench audit --json` / `ivimbench pipeline --json` / `run_audit()`) across two non-overlapping suites:
-
-- **Suite I: Clinical Quantitative-MRI Trust Spine (`Diagnose -> Calibrate -> Benchmark`)**
-  - [`sextantIVIM`](https://github.com/akarlin3/sextantIVIM) (Stage 1): Forward NLLS fitting, Fisher CRLB & assumption-free $D^*$ boundary-railing gate ->
-  - [`conformalIVIM`](https://github.com/akarlin3/conformalIVIM) (Stage 2): Split/CQR/Mondrian/ACI finite-sample conformal calibration, cohort shift & voxel OOD gate ->
-  - **[`IVIMBench`](https://github.com/akarlin3/IVIMBench) (Stage 3 — *This Package*)**: Canonical DRO phantoms, clean-room Gnomon/Caliper rulers & closed-loop adaptive RT benchmark.
-- **Suite II: Scientific Identifiability & Null-Audit Suite**
-  - [`weakSINDY`](https://github.com/akarlin3/weakSINDY) (Dynamical & Fractional PDEs) · [`chimeraAnneal`](https://github.com/akarlin3/chimeraAnneal) (Metastable Oscillator Survival) · [`proteusMine`](https://github.com/akarlin3/proteusMine) (Structural Bioinformatics TOST Auditing) · [`limboAudit`](https://github.com/akarlin3/limboAudit) (`v2.0.0`: Zero-Phantom Bibliography, Cross-Document Numerical Consistency, Exact Statistical/GRIM Consistency, Deterministic Read-Only AI-ism & Synthetic Prose Hygiene Gate & Release-Artifact Provenance Gate — `limbo-audit check-all`, `limbo-audit check-citations`, `limbo-audit check-numbers`, `limbo-audit check-stats`, `limbo-audit check-aiisms`, `limbo-audit check-release`, `limbo-audit audit`, `limbo-audit demo`).
+- **Stage 1 — [`sextantIVIM` (`sextant-ivim`)](https://github.com/akarlin3/sextantIVIM):** Segmented & simultaneous bounded NLLS fitting, 2D `(b, TE)` IVIM, Fisher CRLB, and assumption-free $D^*$ boundary-railing diagnostics.
+- **Stage 2 — [`conformalIVIM` (`conformal-ivim`)](https://github.com/akarlin3/conformalIVIM):** Finite-sample Split, CQR, Mondrian, and online adaptive conformal calibration, cohort shift monitoring, and voxel OOD gating.
+- **Stage 3 — [`IVIMBench` (`ivimbench`)](https://github.com/akarlin3/IVIMBench) (*This Package*):** Canonical OSIPI/DRO phantoms, estimator benchmarking, acquisition design, closed-loop adaptive RT harness, and unified documentation hub.
 
 ---
 
-## Architecture Overview (v1.5.0)
+## Architecture Overview (`v1.6.0`)
 
-1. **Publication-Grade Diagnostic Visualization Suite (`ivimbench.vis`)** — Optional `ivimbench[vis]` (`matplotlib>=3.7`) figure generators (`plot_reliability_and_terciles`, `plot_misspecification_aliasing`, `plot_vernier_pareto_frontier`, `plot_dro_slice_montage`, plus legacy `plot_calibration_curves` and `plot_tercile_coverage`).
+1. **Publication-Grade Diagnostic Visualization Suite (`ivimbench.vis`)** — Optional `ivimbench[vis]` (`matplotlib>=3.7`) figure generators (`plot_reliability_and_terciles`, `plot_misspecification_aliasing`, `plot_acquisition_pareto_frontier`, `plot_dro_slice_montage`, plus legacy `plot_calibration_curves` and `plot_tercile_coverage`).
 2. **BIDS-Derivatives (`qMRI`) Exporter & Self-Contained HTML Leaderboard (`ivimbench.reporting`)** — Zero-dependency BIDS-qMRI NIfTI-1 derivatives writer (`export_bids_derivatives`: `sub-<id>_param-{D,Dstar,f}_dwimap.nii.gz`, `sub-<id>_desc-railed_mask.nii.gz`, JSON sidecars, and SVG/HTML QC summary) plus `generate_html_report` emitting a standalone interactive HTML report with sortable leaderboard tables, inline SVG reliability/Pareto plots, and `Gnomon` audit badges.
-3. **License-Safe `Trust -> Value -> Action` Ecosystem Bridge (`ivimbench.bridges`)** — End-to-end 4-stage quantitative spine (`run_trust_value_action_pipeline`) dynamically bridging MIT `conformal-ivim` (`ConformalIVIMEstimator` across `split`, `cqr`, and railed/interior `mondrian` modes + `DeploymentValidityMonitor`) and runtime-discovered `sextant-core` (`SextantNLLSEstimator` via `importlib.util.find_spec`, never statically linked in core MIT metadata) with deterministic pure-NumPy internal fallbacks.
+3. **License-Safe `Trust -> Value -> Action` Ecosystem Bridge (`ivimbench.bridges`)** — End-to-end 4-stage quantitative pipeline (`run_trust_value_action_pipeline`) dynamically bridging MIT `conformal-ivim` (`ConformalIVIMEstimator` across `split`, `cqr`, and railed/interior `mondrian` modes + `DeploymentValidityMonitor`) and runtime-discovered `sextant-ivim` (`SextantNLLSEstimator` via `importlib.util.find_spec`, never statically linked in core dependencies) with deterministic pure-NumPy internal fallbacks.
 4. **Volumetric 3D/4D NIfTI & DICOM Clinical Image I/O (`ivimbench.io`)** — Affine-preserving 4D DWI & FSL `.bval` loader (`load_dwi_volume`), 3D RT-planning & viewer bundle writer (`save_parameter_maps` exporting `D_map`, `Dstar_map`, `f_map`, CI widths, `uint8` `Dstar_railed_mask`, and `exchangeability_report.json`), and `export_dro_to_nifti` with lazy `nibabel`/`pydicom` support (`ivimbench[io]`) plus a built-in pure-NumPy/gzip NIfTI-1.1 reader/writer.
 5. **`Gnomon` Clean-Room Verification Harness (`ivimbench.gnomon`)** — Publication-independent reproduce-or-refute harness (`GNOMON_TARGETS`, `run_gnomon_cleanroom_audit`) auditing open-data NLLS $D^*$ boundary-railing rates (`54.7%` target; `[52.0%, 56.4%]` clean-room window), high-$D^*$ tercile symmetric Gaussian (`Laplace-SD`, `MCMC-SD`) under-coverage vs. quantile-interval (`MCMC-quantile`, conformal) recovery, and explicit separation of `honest_crlb` (`~0.80–0.90` marginal) from `floored_railed` (`~0.30–0.67` collapsed-SD artifact).
-6. **`Forge` 1.5T MR-Linac 7 MV FFF & Electron Return Effect Physics (`ivimbench.closed_loop.ere_forge`)** — Analytical Elekta Unity-class 7 MV FFF photon spectrum (`generate_unity_7mv_fff_spectrum` with strict zero-proton contamination QA), transverse $1.5\text{ T}$ Lorentz Electron Return Effect boundary perturbation (`compute_ere_boundary_perturbation`), Monte Carlo transport floor estimation (`estimate_mc_simulation_floor`), and `apply_mr_linac_ere=True` integration inside `SyntheticTwinLoop` and `ParameterizedDoseGeometryTwin`.
+6. **1.5T MR-Linac 7 MV FFF & Electron Return Effect Physics (`ivimbench.closed_loop.mr_linac_ere`)** — Analytical Elekta Unity-class 7 MV FFF photon spectrum (`generate_unity_7mv_fff_spectrum` with strict zero-proton contamination QA), transverse $1.5\text{ T}$ Lorentz Electron Return Effect boundary perturbation (`compute_ere_boundary_perturbation`), Monte Carlo transport floor estimation (`estimate_mc_simulation_floor`), and `apply_mr_linac_ere=True` integration inside `SyntheticTwinLoop` and `ParameterizedDoseGeometryTwin`.
 7. **Anomalous Fractional-Order Diffusion Identifiability & Recovery Wall (`ivimbench.anomalous`)** — Continuous-time random walk (CTRW) / fractional Bloch–Torrey stretched-exponential forward physics (`anomalous_signal`, `fractional_ivim_signal`, `simulate_anomalous_observations`) with exact Rician and multi-coil non-central $\chi$ magnitude noise, analytical $3 \times 3$ Fisher Information Matrix and Cramér–Rao Lower Bounds (`compute_anomalous_crlb`), and `map_recovery_collapse_wall(...)`.
 8. **Synthetic-Twin Closed-Loop Adaptive Radiotherapy Harness (`ivimbench.closed_loop`)** — Zero-scanner, 100% synthetic multi-fraction adaptive dosing simulation (`SyntheticTwinLoop`, `compare_closed_loop_policies`) modeling the 6-stage feedback cycle across `SyntheticOrganTwin` and `ParameterizedDoseGeometryTwin`.
 9. **Estimator Registry, Acquisition Design, Harnesses & Decision VoI (`ivimbench.registry`, `ivimbench.acquisition`, `ivimbench.harnesses`, `ivimbench.decision`)** — `@register_estimator` protocol, NEX-weighted Fisher CRLB schedule optimization (`optimize_b_schedule`), `MisspecificationHarness`, `RepeatabilityHarness`, threshold decision VoI (`evaluate_decision_voi`), and observable domain-shift checks (`check_domain_shift`).
 
 ---
 
-## Installation
+## 60-Second Installation & Quickstart
 
-Install from GitHub or PyPI (core dependencies remain strictly `numpy`, `scipy`, and `pandas` — zero PyTorch or AGPL dependencies required):
+Install via PyPI (core dependencies remain strictly `numpy`, `scipy`, and `pandas`):
 
 ```bash
-pip install git+https://github.com/akarlin3/IVIMBench.git
-# Or via PyPI:
 pip install ivimbench
 
 # Optional 3D/4D clinical NIfTI & DICOM readers (pure-NumPy NIfTI-1 fallback included in core):
@@ -66,6 +61,18 @@ pip install "ivimbench[vis]"
 
 # Optional PyTorch baselines (IVIMNetBaseline, HeteroscedasticQuantileMLP, MAFPosteriorEstimator):
 pip install "ivimbench[torch]"
+```
+
+Run a 10-line OSIPI TF2.4 cohort benchmark directly in Python:
+
+```python
+from ivimbench import BenchmarkSuite, generate_cohort, run_estimator
+
+cohort = generate_cohort(protocol="osipi", organ="liver", n_voxels=150, snr=30.0, seed=42)
+est = run_estimator("crlb", cohort.signals, cohort.bvalues, alpha=0.10, snr=30.0)
+suite = BenchmarkSuite(protocol="osipi", snr=30.0, alpha=0.10, n_boot=100, seed=42)
+report = suite.evaluate(cohort, point_pred=est.point, std_pred=est.std, method="CRLB")
+print(report.to_dataframe()[["parameter", "marginal_coverage", "tercile_cov_high", "railing_pct"]])
 ```
 
 For local development, linting, static type-checking, and testing:
@@ -101,8 +108,8 @@ ivimbench fit-volume --dwi scan.nii.gz --bval scan.bval --mask roi.nii.gz --out 
 # 5. Clean-room `Gnomon` reproduce-or-refute audit across pinned IVIM uncertainty targets
 ivimbench reproduce-gnomon
 
-# 6. `Forge` 1.5T MR-Linac 7 MV FFF photon purity, Lorentz ERE hotspot & MC floor QA check
-ivimbench forge-ere-check
+# 6. 1.5T MR-Linac 7 MV FFF photon purity, Lorentz ERE hotspot & MC floor QA check
+ivimbench mrlinac-ere-check
 
 # 7. Clean-room continuity-limit residual & noiseless bi-exponential NLLS round-trip self-check
 ivimbench selfcheck
@@ -339,7 +346,7 @@ est_floored = CRLBNormalEstimator(sd_convention="floored_railed")
 
 ---
 
-## Quickstart 4: Unified `Trust -> Value -> Action` Spine, NIfTI/DICOM Volume I/O, `Gnomon` & `Forge` ERE
+## Quickstart 4: Unified `Trust -> Value -> Action` Spine, NIfTI/DICOM Volume I/O, `Gnomon` & 1.5T MR-Linac ERE
 
 ```python
 import numpy as np
@@ -355,7 +362,7 @@ from ivimbench import (
     save_parameter_maps,
 )
 
-# 1. Unified 4-stage `Trust -> Value -> Action` pipeline (MIT-safe across Split / CQR / Mondrian)
+# 1. Unified 4-stage `Trust -> Value -> Action` pipeline (Split / CQR / Mondrian)
 report = run_trust_value_action_pipeline(
     protocol="osipi", organ="pancreas", snr=30, conformal_method="cqr", alpha=0.10, fractions=5, seed=42
 )
@@ -372,7 +379,7 @@ written_maps = save_parameter_maps("results/fitted_maps/", fit_out, vol)
 gnomon_verdict = run_gnomon_cleanroom_audit(n_voxels=2000, seed=42)
 print(gnomon_verdict.format_summary_table())
 
-# 4. `Forge` 1.5T MR-Linac 7 MV FFF photon spectrum & transverse Lorentz ERE boundary perturbation
+# 4. 1.5T MR-Linac 7 MV FFF photon spectrum & transverse Lorentz ERE boundary perturbation
 spectrum = generate_unity_7mv_fff_spectrum(n_bins=64)
 dose_3d = np.full((20, 16, 16), 2.0)
 density_3d = np.ones((20, 16, 16))
@@ -393,10 +400,10 @@ from ivimbench import (
     generate_cohort,
     generate_dro,
     generate_html_report,
+    plot_acquisition_pareto_frontier,
     plot_dro_slice_montage,
     plot_misspecification_aliasing,
     plot_reliability_and_terciles,
-    plot_vernier_pareto_frontier,
     run_benchmark_suite,
     run_estimator,
 )
@@ -409,7 +416,7 @@ misspec = evaluate_misspecification(estimators=["segmented", "crlb"], protocol="
 plot_misspecification_aliasing(misspec, out_path="figures/misspec_aliasing.png")
 
 schemes = SchemeEvaluator(organ="liver", snr=30.0).compare(["osipi", "acrin_6698"], include_optimized=True)
-plot_vernier_pareto_frontier(schemes, out_path="figures/vernier_pareto.png")
+plot_acquisition_pareto_frontier(schemes, out_path="figures/acquisition_pareto.png")
 
 dro = generate_dro(shape=(32, 32, 8), organ="pancreas", protocol="osipi", snr=30.0, seed=42)
 plot_dro_slice_montage(dro, out_path="figures/dro_montage.png")
@@ -466,7 +473,7 @@ IVIMBench/
 │   ├── vis/                                # Publication figure suite (`ivimbench[vis]`, `matplotlib>=3.7`)
 │   │   ├── __init__.py
 │   │   ├── calibration.py                  # Reliability curves & `plot_reliability_and_terciles`
-│   │   └── publication.py                  # Misspec aliasing, Vernier Pareto frontier & DRO slice montage
+│   │   └── publication.py                  # Misspec aliasing, acquisition Pareto frontier & DRO slice montage
 │   ├── reporting/                          # Zero-dependency BIDS-qMRI NIfTI exporter & HTML leaderboard
 │   │   ├── __init__.py
 │   │   ├── bids.py                         # `export_bids_derivatives` + pure-NumPy NIfTI-1 I/O
@@ -476,7 +483,7 @@ IVIMBench/
 │   │   └── wall.py                         # CTRW stretched-exp physics, 3x3 Fisher CRLB & collapse wall
 │   ├── closed_loop/
 │   │   ├── __init__.py
-│   │   ├── ere_forge.py                    # `Forge` 1.5T 7 MV FFF photon spectrum, Lorentz ERE & MC floor
+│   │   ├── mr_linac_ere.py                 # 1.5T 7 MV FFF photon spectrum, Lorentz ERE & MC floor
 │   │   ├── substrates.py                   # `SyntheticOrganTwin` & `ParameterizedDoseGeometryTwin`
 │   │   └── loop.py                         # 6-stage `SyntheticTwinLoop` & policy comparison harness
 │   ├── acquisition/
@@ -504,16 +511,23 @@ IVIMBench/
     ├── test_dro_and_cli.py
     ├── test_harnesses.py
     ├── test_metrics.py
-    ├── test_option2_ecosystem_io_gnomon_forge.py
+    ├── test_option2_ecosystem_io_gnomon_ere.py
     ├── test_phantoms.py
     ├── test_protocols.py
     ├── test_registry_and_runner.py
     ├── test_selfcheck_and_conventions.py
-    └── test_vis_bids_html.py
+    ├── test_suite1_expansion.py
+    ├── test_suite_runner.py
+    ├── test_transport_and_decision_entrypoints.py
+    ├── test_vis_bids_html.py
+    └── test_web_fixture_export.py
 ```
 
 ---
 
 ## Citation
 
-If you use `IVIMBench`, its digital reference objects, anomalous diffusion identifiability walls, closed-loop synthetic twins, or calibration/decision harnesses in your research, please cite the software and open IVIM standardization benchmarks documented in [`CITATION.cff`](CITATION.cff).
+If you use `IVIMBench` in your research, please cite the software metadata ([`CITATION.cff`](CITATION.cff)) and companion publications:
+
+- Karlin, A. (2026). *Boundary-railing of conventional NLLS fits as an assumption-free pseudo-diffusion identifiability diagnostic in IVIM MRI.* **NMR in Biomedicine**, `doi:10.1002/nbm.70467` ([ORCID: 0000-0003-3848-6782](https://orcid.org/0000-0003-3848-6782)).
+- Karlin, A. (2026). *Distribution-Free Conformal Uncertainty Calibration for IVIM Parameter Maps: Characterizing High-$D^*$ Conditional Coverage Limits in Single- and Multi-Echo Acquisitions.* **Magnetic Resonance in Medicine**.

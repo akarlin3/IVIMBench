@@ -1,6 +1,6 @@
-"""Domain-agnostic anomalous transport, stretched-exponential CRLB walls, and Procrustes misspecification probes.
+"""Domain-agnostic anomalous transport, stretched-exponential CRLB walls, and model-misspecification probes.
 
-Generalizes ``ivimbench.anomalous`` (*Levy*) and *Procrustes* for arbitrary wavevector,
+Generalizes ``ivimbench.anomalous`` and forward-model misspecification probes for arbitrary wavevector,
 Laplace, frequency, or relaxation time grids ``q >= 0`` without MRI-specific terminology:
 
 .. math::
@@ -314,7 +314,7 @@ def map_anomalous_identifiability_wall(
 
 @dataclass(frozen=True)
 class MisspecificationAliasingReport(Mapping[str, Any]):
-    """Procrustes conditional-coverage aliasing report when fitting a 2-rate mixture to non-2-rate transport."""
+    """Model-misspecification conditional-coverage aliasing report when fitting a 2-rate mixture to non-2-rate transport."""
 
     family: str
     snr: float
@@ -460,7 +460,7 @@ def probe_misspecification_conditional_aliasing(
     n_samples: int = 480,
     alpha: float = 0.10,
 ) -> MisspecificationAliasingReport:
-    """Measure Procrustes conditional coverage aliasing on slow transport rate ``K_slow``.
+    """Measure forward-model misspecification conditional coverage aliasing on slow transport rate ``K_slow``.
 
     Demonstrates that when a discrete 2-rate exponential model is fit to continuous-spectrum
     or heavy-tailed decay (``dispersion_gamma``, ``dispersion_lognormal``, ``stretched``,
@@ -556,7 +556,7 @@ def run_transport_audit(seed: int = 42) -> AuditReport:
     crlb_high = compute_fractional_transport_crlb(q_grid, K=1.1e-3, alpha=0.75, snr=60.0)
     crlb_monotonic = bool(crlb_low.cv_alpha > crlb_high.cv_alpha > 0.0)
 
-    # 3. Procrustes misspecification check: valid marginal coverage + conditional aliasing
+    # 3. Forward-model misspecification check: valid marginal coverage + conditional aliasing
     proc = probe_misspecification_conditional_aliasing(
         q_grid, family="dispersion_gamma", snr=40.0, seed=seed_int, n_samples=360
     )
@@ -566,31 +566,31 @@ def run_transport_audit(seed: int = 42) -> AuditReport:
     if mono_residual <= 1.0e-14 and crlb_monotonic and marginal_ok and aliasing_ok:
         status: StatusLiteral = "PASS"
         verdict = (
-            f"LEVY_PROCRUSTES_VERIFIED: Mono-exp limit residual={mono_residual:.2e}, "
+            f"LEVY_MISSPEC_VERIFIED: Mono-exp limit residual={mono_residual:.2e}, "
             f"CRLB CV(alpha) {crlb_low.cv_alpha:.3f}->{crlb_high.cv_alpha:.3f}, "
             f"marginal cov={proc.global_marginal_coverage:.3f}, "
             f"tercile aliasing gap={proc.conditional_coverage_aliasing_gap:.3f}."
         )
     elif mono_residual <= 1.0e-12 and crlb_monotonic:
         status = "WARN"
-        verdict = "LEVY_PARTIAL: Stretched-exp CRLB verified; Procrustes gap near threshold."
+        verdict = "LEVY_PARTIAL: Stretched-exp CRLB verified; misspecification aliasing gap near threshold."
     else:
         status = "HALT"
         verdict = "LEVY_FAILURE: Transport continuity or Fisher CRLB monotonicity violated."
 
-    stage_role = "Domain-Agnostic Anomalous Transport CRLB Wall & Procrustes Aliasing Gate"
+    stage_role = "Domain-Agnostic Anomalous Transport CRLB Wall & Misspecification Aliasing Gate"
     metrics: dict[str, float | int | str | bool] = {
         "monoexp_continuity_residual": mono_residual,
         "crlb_cv_alpha_snr15": round(crlb_low.cv_alpha, 6),
         "crlb_cv_alpha_snr60": round(crlb_high.cv_alpha, 6),
         "crlb_snr_monotonic": crlb_monotonic,
-        "procrustes_marginal_coverage": round(proc.global_marginal_coverage, 6),
-        "procrustes_aliasing_gap": round(proc.conditional_coverage_aliasing_gap, 6),
+        "misspec_marginal_coverage": round(proc.global_marginal_coverage, 6),
+        "misspec_aliasing_gap": round(proc.conditional_coverage_aliasing_gap, 6),
     }
     thresholds: dict[str, float | int | str] = {
         "max_monoexp_residual": 1.0e-14,
         "max_marginal_coverage_abs_error": 0.07,
-        "min_procrustes_aliasing_gap": 0.05,
+        "min_misspec_aliasing_gap": 0.05,
     }
     att = AuditAttestation(
         input_sha256=compute_input_sha256(s_stretched),

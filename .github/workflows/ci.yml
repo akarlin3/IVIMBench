@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   lint-typecheck-test:
-    name: Python ${{ matrix.python-version }}
+    name: Python ${{ matrix.python-version }} (ubuntu-latest)
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -44,7 +44,7 @@ jobs:
         run: mypy src/ivimbench
 
       - name: Run deterministic Pytest suite
-        run: pytest -q
+        run: pytest tests/ -q
 
       - name: Execute CLI smoke benchmark (<10s)
         run: ivimbench demo

@@ -56,7 +56,7 @@ def _cmd_crlb_wall(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_procrustes_check(args: argparse.Namespace) -> int:
+def _cmd_misspec_check(args: argparse.Namespace) -> int:
     report = probe_misspecification_conditional_aliasing(
         q=DEFAULT_Q_GRID,
         family=str(args.family),
@@ -69,7 +69,7 @@ def _cmd_procrustes_check(args: argparse.Namespace) -> int:
         print(report.to_json())
         return 0
     print(
-        f"=== levy-wall v{__version__} Procrustes Misspecification Conditional Aliasing Check ===\n"
+        f"=== levy-wall v{__version__} Model-Misspecification Conditional Aliasing Check ===\n"
         f"  Family                      : {report.family} (SNR={report.snr:.1f}, n_test={report.n_samples})\n"
         f"  Global Marginal Coverage    : {report.global_marginal_coverage:.3f} (target {report.nominal_target_coverage:.2f})\n"
         f"  Tercile Coverages (low/m/hi): "
@@ -86,12 +86,12 @@ def build_parser() -> argparse.ArgumentParser:
     """Build argument parser for ``levy-wall`` CLI."""
     parser = argparse.ArgumentParser(
         prog="levy-wall",
-        description="Domain-agnostic stretched-exponential / CTRW transport CRLB wall and Procrustes misspecification gate.",
+        description="Domain-agnostic stretched-exponential / CTRW transport CRLB wall and model-misspecification gate.",
     )
     parser.add_argument("--version", action="version", version=f"levy-wall (ivimbench {__version__})")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_aud = sub.add_parser("audit", help="Run deterministic transport & Procrustes audit.")
+    p_aud = sub.add_parser("audit", help="Run deterministic transport & misspecification audit.")
     p_aud.add_argument("--seed", type=int, default=42, help="Deterministic PCG64 seed (default: 42).")
     p_aud.add_argument("--json", action="store_true", help="Emit machine-readable AuditReport JSON.")
     p_aud.set_defaults(func=_cmd_audit)
@@ -109,7 +109,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_wall.set_defaults(func=_cmd_crlb_wall)
 
     p_proc = sub.add_parser(
-        "procrustes-check",
+        "misspec-check",
         help="Measure conditional coverage aliasing on slow rate K_slow under continuous/heavy-tail decay.",
     )
     p_proc.add_argument("--family", type=str, default="dispersion_gamma", help="Decay family (default: dispersion_gamma).")
@@ -118,7 +118,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_proc.add_argument("--alpha", type=float, default=0.10, help="Miscoverage rate alpha (default: 0.10).")
     p_proc.add_argument("--seed", type=int, default=42, help="Deterministic PCG64 seed (default: 42).")
     p_proc.add_argument("--json", action="store_true", help="Emit JSON output.")
-    p_proc.set_defaults(func=_cmd_procrustes_check)
+    p_proc.set_defaults(func=_cmd_misspec_check)
 
     return parser
 

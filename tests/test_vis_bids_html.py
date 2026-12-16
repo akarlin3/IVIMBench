@@ -18,12 +18,12 @@ from ivimbench import (
     generate_cohort,
     generate_dro,
     generate_html_report,
+    plot_acquisition_pareto_frontier,
     plot_calibration_curves,
     plot_dro_slice_montage,
     plot_misspecification_aliasing,
     plot_reliability_and_terciles,
     plot_tercile_coverage,
-    plot_vernier_pareto_frontier,
     read_nifti1,
     run_benchmark_suite,
     run_estimator,
@@ -76,7 +76,7 @@ def test_publication_figure_suite_and_legacy_vis_backcompat(tmp_path: Path) -> N
     assert p_rel2.is_file()
     plt.close(fig_r2)
 
-    # 3. Misspecification Procrustes marginal vs. conditional coverage curves on tissue D
+    # 3. Misspecification marginal vs. conditional coverage curves on tissue D
     misspec = evaluate_misspecification(
         estimators=("segmented", "crlb"),
         protocol="osipi",
@@ -93,12 +93,12 @@ def test_publication_figure_suite_and_legacy_vis_backcompat(tmp_path: Path) -> N
     assert axes_m.shape == (2,)
     plt.close(fig_m)
 
-    # 4. Vernier sharpness vs. high-D* conditional coverage Pareto frontier
+    # 4. Acquisition sharpness vs. high-D* conditional coverage Pareto frontier
     scheme_rep = SchemeEvaluator(
         organ="liver", snr=30.0, n_voxels=70, n_boot=30, seed=42
     ).compare(["osipi", "acrin_6698"], include_optimized=True, optimized_n_b=6)
-    p_par = tmp_path / "vernier_pareto.png"
-    fig_p, _ = plot_vernier_pareto_frontier(scheme_rep, out_path=p_par)
+    p_par = tmp_path / "acquisition_pareto.png"
+    fig_p, _ = plot_acquisition_pareto_frontier(scheme_rep, out_path=p_par)
     assert p_par.is_file() and p_par.stat().st_size > 2000
     plt.close(fig_p)
 

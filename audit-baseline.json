@@ -18,10 +18,10 @@
       "suite_id": "1",
       "stage": "Stage 1: Forward NLLS Fitting, Fisher CRLB & Assumption-Free D* Boundary-Railing Gate",
       "stage_role": "Stage 1: Forward NLLS Fitting, Fisher CRLB & Assumption-Free D* Boundary-Railing Gate",
-      "module": "sextant_core.audit",
+      "module": "sextant_ivim.audit",
       "cli": "sextant-ivim",
       "repo": "akarlin3/sextantIVIM",
-      "license": "AGPL-3.0-or-later",
+      "license": "MIT",
       "status": "PASS",
       "verdict": "INTERIOR_IDENTIFIABLE: 2D (b, TE) relaxation-compensated fitting suppresses D* boundary railing to 0.0% (<= 25%) with well-conditioned parenchymal D CRLB CV 0.057 (<= 0.20).",
       "metrics": {

@@ -1,4 +1,4 @@
-"""Standalone console CLI for domain-agnostic statistical decision theory & sequential stopping (``minos-gate``)."""
+"""Standalone console CLI for domain-agnostic statistical decision theory & sequential stopping (``decision-gate``)."""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def _cmd_gap_demo(args: argparse.Namespace) -> int:
         return 0
     auc_sep = rep.observable_shift_auc - rep.hidden_truth_shift_auc
     print(
-        f"=== minos-gate v{__version__} Decision-Calibration Gap & Trust-Gate Pricing ===\n"
+        f"=== decision-gate v{__version__} Decision-Calibration Gap & Trust-Gate Pricing ===\n"
         f"  Cost Asymmetry (lambda)     : {rep.cost_asymmetry:.2f}\n"
         f"  Statistical Scale tau_stat  : {rep.tau_stat:.4f} (cov={rep.coverage_at_tau_stat:.3f})\n"
         f"  Utility-Optimal tau_star    : {rep.tau_star:.4f} (cov={rep.coverage_at_tau_star:.3f})\n"
@@ -69,7 +69,7 @@ def _cmd_sentinel_stopping(args: argparse.Namespace) -> int:
         print(rep.to_json())
         return 0
     print(
-        f"=== minos-gate v{__version__} Sentinel Regret vs. Coverage Sequential Stopping ===\n"
+        f"=== decision-gate v{__version__} Regret vs. Coverage Sequential Stopping ===\n"
         f"  Coverage Stabilization Step : F{rep.coverage_stop_fraction}\n"
         f"  Regret Stabilization Step   : F{rep.regret_stop_fraction}\n"
         f"  Stopping Step Gap (Delta F) : {rep.stopping_fraction_gap:+.2f} "
@@ -82,15 +82,15 @@ def _cmd_sentinel_stopping(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Build CLI argument parser for ``minos-gate``."""
+    """Build CLI argument parser for ``decision-gate``."""
     parser = argparse.ArgumentParser(
-        prog="minos-gate",
-        description="Domain-agnostic asymmetric decision-calibration gap pricer (Minos) & sequential stopping auditor (Sentinel).",
+        prog="decision-gate",
+        description="Domain-agnostic asymmetric decision-calibration gap pricer & sequential stopping auditor.",
     )
-    parser.add_argument("--version", action="version", version=f"minos-gate (ivimbench {__version__})")
+    parser.add_argument("--version", action="version", version=f"decision-gate (ivimbench {__version__})")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_aud = sub.add_parser("audit", help="Run deterministic Minos + Sentinel decision audit.")
+    p_aud = sub.add_parser("audit", help="Run deterministic decision-calibration & sequential stopping audit.")
     p_aud.add_argument("--seed", type=int, default=42, help="Deterministic PCG64 seed (default: 42).")
     p_aud.add_argument("--json", action="store_true", help="Emit machine-readable AuditReport JSON.")
     p_aud.set_defaults(func=_cmd_audit)
@@ -130,7 +130,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Console script entrypoint for ``minos-gate``."""
+    """Console script entrypoint for ``decision-gate``."""
     parser = build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
     return int(args.func(args))

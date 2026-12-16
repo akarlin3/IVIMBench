@@ -7,8 +7,8 @@ licensing and a NumPy/SciPy-light core install:
 - ``conformal-ivim`` (MIT, optional ``ivimbench[ecosystem]``): Distribution-free
   Split / CQR / Mondrian conformal prediction (`ConformalIVIM`) and label-free
   two-sample deployment shift monitoring (`DeploymentValidityMonitor`).
-- ``sextant-core`` / ``sextant-ivim`` (AGPL-3.0, strictly optional runtime-detected
-  via :func:`importlib.util.find_spec` — **never** a static dependency): Bounded
+- ``sextant-ivim`` / ``sextant-core`` (MIT, strictly optional runtime-detected
+  via :func:`importlib.util.find_spec` — **never** a hard dependency): Bounded
   NLLS fitting (`fit_ivim`), boundary-railing classification (`classify_railing`),
   and bootstrap railing CIs (`bootstrap_railing_ci`).
 
@@ -105,7 +105,7 @@ def ecosystem_availability() -> dict[str, Any]:
         },
         "sextant_core": {
             "installed": sext_avail,
-            "license": "AGPL-3.0 (dynamic runtime plugin only; not linked in core)",
+            "license": "MIT (optional runtime plugin; not linked in core)",
             "active_backend": "sextant_core" if sext_avail else "ivimbench_internal_nlls",
         },
     }

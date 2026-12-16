@@ -14,9 +14,9 @@ from .calibration import (
     plot_tercile_coverage,
 )
 from .publication import (
+    plot_acquisition_pareto_frontier,
     plot_dro_slice_montage,
     plot_misspecification_aliasing,
-    plot_vernier_pareto_frontier,
 )
 
 __all__ = [
@@ -26,6 +26,6 @@ __all__ = [
     "plot_tercile_coverage",
     "plot_reliability_and_terciles",
     "plot_misspecification_aliasing",
-    "plot_vernier_pareto_frontier",
+    "plot_acquisition_pareto_frontier",
     "plot_dro_slice_montage",
 ]

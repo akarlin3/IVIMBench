@@ -6,23 +6,24 @@
   "catalog_size": 7,
   "suite_i_count": 3,
   "suite_ii_count": 4,
-  "catalog_sha256": "b3186fbe23fa2887ea68e373a2c964337770cf8a70e89d499213cc2cce349a0a",
+  "catalog_sha256": "7248d8e2d771bc0ba52f2d3fa4055e081d7f8b6d69a8a3ec73859d9c0fd9824a",
   "chain_sha256": "d59264137eaab7e06331cd5149106b5a3963de83f237dbe8fcd669c023ea41fa",
   "packages": {
     "sextant-ivim": {
       "name": "sextant-ivim",
       "suite": "Suite I: Clinical Quantitative-MRI Trust Spine",
       "suite_id": "1",
-      "module": "sextant_core.audit",
+      "module": "sextant_ivim.audit",
       "cli": "sextant-ivim",
       "repo": "akarlin3/sextantIVIM",
-      "license": "AGPL-3.0-or-later",
+      "license": "MIT",
       "stage": "Stage 1: Forward NLLS Fitting, Fisher CRLB & Assumption-Free D* Boundary-Railing Gate",
       "version": "1.2.0",
       "git_commit": "0d06f4b7f0c6e7d8cd395b323ff2977009c445a2",
       "status": "PASS",
       "seed": 42,
-      "report_sha256": "cd3e8afae574b4ff7dfc1d7e429e03f52c2cfb5e4e32771264526696a5bce063"
+      "report_sha256": "cd3e8afae574b4ff7dfc1d7e429e03f52c2cfb5e4e32771264526696a5bce063",
+      "standalone_report_sha256": "751c7fdfc63f144463627f3fc7b48496127003496d53292927c4f3dd0f5e8947"
     },
     "conformal-ivim": {
       "name": "conformal-ivim",

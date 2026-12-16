@@ -63,11 +63,11 @@ ecosystem = [
     "conformal-ivim>=1.3.0",
 ]
 suite = [
-    "conformal-ivim @ git+https://github.com/akarlin3/conformalIVIM.git",
-    "weak-sindy @ git+https://github.com/akarlin3/weakSINDY.git",
-    "chimera-anneal @ git+https://github.com/akarlin3/chimeraAnneal.git",
-    "proteus-mine @ git+https://github.com/akarlin3/proteusMine.git",
-    "limbo-audit @ git+https://github.com/akarlin3/limboAudit.git",
+    "conformal-ivim>=1.3.0",
+    "weak-sindy>=1.2.0",
+    "chimera-anneal>=1.0.0",
+    "proteus-mine>=1.0.0",
+    "limbo-audit>=2.0.0",
 ]
 vis = [
     "matplotlib>=3.7.0",
@@ -102,18 +102,15 @@ docs = [
 ivimbench = "ivimbench.cli:main"
 averycorp-suite = "ivimbench.cli:suite_main"
 levy-wall = "ivimbench.transport.cli:main"
-minos-gate = "ivimbench.decision.cli:main"
+decision-gate = "ivimbench.decision.cli:main"
 
 [project.urls]
 Homepage = "https://akarlin3.github.io/IVIMBench/"
-Documentation = "https://akarlin3.github.io/IVIMBench/"
 Repository = "https://github.com/akarlin3/IVIMBench"
-Issues = "https://github.com/akarlin3/IVIMBench/issues"
-"Live Demo" = "https://demo.averynik.org"
+Documentation = "https://akarlin3.github.io/IVIMBench/"
+"Interactive Demo" = "https://demo.averynik.org"
 "Conformal UQ" = "https://github.com/akarlin3/conformalIVIM"
-
-[tool.hatch.metadata]
-allow-direct-references = true
+Issues = "https://github.com/akarlin3/IVIMBench/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ivimbench"]
@@ -128,6 +125,14 @@ include = [
     "/pyproject.toml",
     "/audit-baseline.json",
     "/audit-lock.json",
+]
+exclude = [
+    "/docs",
+    "/site",
+    "/.github",
+    "/uv.lock",
+    "**/__pycache__",
+    "**/*.pyc",
 ]
 
 [tool.pytest.ini_options]
