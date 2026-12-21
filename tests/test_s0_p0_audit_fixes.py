@@ -87,12 +87,13 @@ def test_slicer_rt_bridge_fails_closed_and_is_monotonic(tmp_path: Path) -> None:
     )
     assert res_wide_gt.n_rt_eligible_voxels == 0
 
-    # FAIL, ERROR, or missing status must emit 0 eligible voxels even when all clear threshold
+    # FAIL, ERROR, HALT, or missing status must emit 0 eligible voxels AND deny escalation in action plan
     clear = _synthetic_fit(n, f_point=0.06, f_lo=0.04, f_hi=0.08)
     for idx, chain in enumerate(
         (
             {"overall_status": "FAIL"},
             {"overall_status": "ERROR"},
+            {"overall_status": "HALT"},
             {},
         )
     ):
@@ -106,6 +107,24 @@ def test_slicer_rt_bridge_fails_closed_and_is_monotonic(tmp_path: Path) -> None:
             direction="less",
         )
         assert res_blocked.n_rt_eligible_voxels == 0
+        plan = json.loads(res_blocked.paths["rt_action_plan"].read_text(encoding="utf-8"))
+        assert plan["audit_gate"]["escalation_permitted"] is False
+        assert plan["decision_rule"]["prescription_boost_gy"] == 2.0
+
+    for idx, allowed_status in enumerate(("PASS", "WARN")):
+        res_allowed = export_slicer_rt_bundle(
+            tmp_path / f"allowed_{idx}",
+            f"{30 + idx}",
+            clear,
+            {"overall_status": allowed_status, "chain_sha256": "a" * 64},
+            _vol_meta(n),
+            decision_threshold=0.12,
+            direction="less",
+        )
+        assert res_allowed.n_rt_eligible_voxels == n
+        plan = json.loads(res_allowed.paths["rt_action_plan"].read_text(encoding="utf-8"))
+        assert plan["audit_gate"]["escalation_permitted"] is True
+        assert plan["decision_rule"]["prescription_boost_gy"] == 2.5
 
     with pytest.raises(ValueError, match="direction"):
         export_slicer_rt_bundle(
