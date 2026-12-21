@@ -1345,24 +1345,53 @@ def verify_against_lock(
     mismatches: list[dict[str, Any]] = []
     verified = 0
 
-    if "chain_sha256" in lock_dict and lock_pkgs:
-        expected_chain_inputs = [
-            str(lock_pkgs[s.name].get("report_sha256") or "")
-            for s in AVERYCORP_SUITE_REGISTRY
-            if s.suite_id == "1" and s.name in lock_pkgs
-        ]
-        recomputed_chain = hashlib.sha256(
-            json.dumps(expected_chain_inputs, separators=(",", ":")).encode("utf-8")
-        ).hexdigest()
-        if lock_dict.get("chain_sha256") != recomputed_chain:
+    rep_pkgs = {str(e["name"]): e for e in rep_dict.get("packages", []) if e.get("installed")}
+    if lock_pkgs:
+        exp_chain_sha = lock_dict.get("chain_sha256")
+        if not isinstance(exp_chain_sha, str) or not exp_chain_sha:
             mismatches.append(
                 {
                     "package": "suite_i_chain",
-                    "reason": "chain_sha256_mismatch",
-                    "expected": recomputed_chain,
-                    "observed": lock_dict.get("chain_sha256"),
+                    "reason": "missing_chain_sha256",
+                    "expected": None,
+                    "observed": exp_chain_sha,
                 }
             )
+        else:
+            chain_inputs: list[str] = []
+            for s in AVERYCORP_SUITE_REGISTRY:
+                if s.suite_id != "1" or s.name not in lock_pkgs:
+                    continue
+                ref = lock_pkgs[s.name]
+                if s.name in rep_pkgs:
+                    entry = rep_pkgs[s.name]
+                    obs = entry.get("report_sha256")
+                    exp = ref.get("report_sha256")
+                    alt = ref.get("standalone_report_sha256")
+                    proj = _compute_open_core_projected_sha256(entry, ref)
+                    if (
+                        isinstance(exp, str)
+                        and exp
+                        and isinstance(obs, str)
+                        and (obs == exp or (isinstance(alt, str) and obs == alt) or proj == exp)
+                    ):
+                        chain_inputs.append(exp)
+                    else:
+                        chain_inputs.append(str(obs or ""))
+                else:
+                    chain_inputs.append(str(ref.get("report_sha256") or ""))
+            recomputed_chain = hashlib.sha256(
+                json.dumps(chain_inputs, separators=(",", ":")).encode("utf-8")
+            ).hexdigest()
+            if exp_chain_sha != recomputed_chain:
+                mismatches.append(
+                    {
+                        "package": "suite_i_chain",
+                        "reason": "chain_sha256_mismatch",
+                        "expected": recomputed_chain,
+                        "observed": exp_chain_sha,
+                    }
+                )
 
     for entry in rep_dict.get("packages", []):
         if not entry.get("installed"):
@@ -1373,10 +1402,21 @@ def verify_against_lock(
             continue
         ref = lock_pkgs[name]
         exp_sha = ref.get("report_sha256")
-        if exp_sha is None:
+        obs_sha = entry.get("report_sha256")
+        if not isinstance(exp_sha, str) or not exp_sha:
+            mismatches.append({"package": name, "reason": "missing_expected_sha256"})
+            continue
+        if not isinstance(obs_sha, str) or not obs_sha:
+            mismatches.append(
+                {
+                    "package": name,
+                    "reason": "missing_observed_sha256",
+                    "expected": exp_sha,
+                    "observed": obs_sha,
+                }
+            )
             continue
         verified += 1
-        obs_sha = entry.get("report_sha256")
         alt_sha = ref.get("standalone_report_sha256")
         valid_shas = {exp_sha} | ({alt_sha} if isinstance(alt_sha, str) and alt_sha else set())
         projected_sha = _compute_open_core_projected_sha256(entry, ref)

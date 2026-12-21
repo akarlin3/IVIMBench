@@ -82,7 +82,9 @@ def _normalize_subject_id(subject_id: str) -> str:
     clean = str(subject_id).strip()
     if clean.startswith("sub-"):
         clean = clean[4:]
-    return clean or "01"
+    if not clean or "/" in clean or "\\" in clean or ".." in clean or "\x00" in clean:
+        raise ValueError(f"Invalid subject_id {subject_id!r}: must not contain path separators or '..'.")
+    return clean
 
 
 def _write_slicer_luts(out_dir: Path) -> dict[str, Path]:

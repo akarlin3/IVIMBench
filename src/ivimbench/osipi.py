@@ -227,9 +227,14 @@ def fetch_osipi_dro(
         if cache_dir is None
         else Path(cache_dir)
     )
+    if not filename or "/" in filename or "\\" in filename or ".." in filename or "\x00" in filename:
+        raise ValueError(f"Invalid cache filename {filename!r}: must be a plain filename.")
     dest_dir.mkdir(parents=True, exist_ok=True)
-    target_path = dest_dir / filename
-    prov_path = dest_dir / f"{filename}.provenance.json"
+    dest_root = dest_dir.resolve()
+    target_path = (dest_dir / filename).resolve()
+    prov_path = (dest_dir / f"{filename}.provenance.json").resolve()
+    if not target_path.is_relative_to(dest_root) or not prov_path.is_relative_to(dest_root):
+        raise ValueError(f"Refusing to write outside cache directory: {filename!r}")
 
     if not target_path.exists() or force_download:
         tmp_path = dest_dir / f".{filename}.part"

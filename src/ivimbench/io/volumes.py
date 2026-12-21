@@ -916,6 +916,9 @@ def save_parameter_maps(
     railed_vol_u8 = np.zeros(spatial_shape, dtype=np.uint8)
     railed_vol_u8[mask] = dstar_railed.astype(np.uint8)
 
+    if "/" in prefix or "\\" in prefix or ".." in prefix or "\x00" in prefix:
+        raise ValueError(f"Invalid prefix {prefix!r}: must not contain path separators or '..'.")
+    out_root = out_dir.resolve()
     paths: dict[str, Path] = {}
     map_specs: list[tuple[str, str, np.ndarray]] = [
         ("D_map", f"{prefix}D_map.nii.gz", _unmask_float(point[:, 0])),
@@ -927,7 +930,10 @@ def save_parameter_maps(
         ("Dstar_railed_mask", f"{prefix}Dstar_railed_mask.nii.gz", railed_vol_u8),
     ]
     for key, fname, vol_arr in map_specs:
-        paths[key] = write_nifti(vol_arr, affine, out_dir / fname, backend=backend)
+        target = (out_dir / fname).resolve()
+        if not target.is_relative_to(out_root):
+            raise ValueError(f"Refusing to write outside output directory: {fname!r}")
+        paths[key] = write_nifti(vol_arr, affine, target, backend=backend)
 
     # Assemble exchangeability & QA report JSON
     shift_info: dict[str, Any]

@@ -293,6 +293,9 @@ def map_anomalous_identifiability_wall(
         "bias_D": "bias_K",
         "rmse_D": "rmse_K",
         "railed_D": "railed_K",
+        "alpha": "alpha_true",
+        "alpha_railed_rate": "railed_alpha",
+        "is_collapsed": "collapsed",
     }
     for src_col, dst_col in rename_pairs.items():
         if src_col in df.columns:

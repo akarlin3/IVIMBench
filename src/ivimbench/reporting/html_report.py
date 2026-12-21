@@ -714,6 +714,12 @@ def generate_volume_viewer_html(
     chain_sha = str(audit_info.get("chain_sha256", "standalone-session"))
     viewer_title = title or f"IVIMBench v{__version__} · Volumetric Trust & RT Gate Viewer"
     init_z = nz // 2
+    payload_json = (
+        json.dumps(payload, separators=(",", ":"))
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("&", "\\u0026")
+    )
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -924,7 +930,7 @@ def generate_volume_viewer_html(
   </div>
 
   <script>
-    const VOLUME_BUNDLE = {json.dumps(payload, separators=(",", ":"))};
+    const VOLUME_BUNDLE = {payload_json};
     let activeLayer = "D_map";
     let currentZ = {init_z};
 

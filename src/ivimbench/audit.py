@@ -498,11 +498,13 @@ def verify_suite_audit_lock(
                 raise AssertionError(f"Stage {idx} ({pkg_name}) missing from lockfile packages.")
             ref = lock_pkgs[pkg_name]
             exp_sha = ref.get("report_sha256")
+            if not isinstance(exp_sha, str) or not exp_sha:
+                raise AssertionError(f"Stage {idx} ({pkg_name}) missing report_sha256 in lockfile.")
             alt_sha = ref.get("standalone_report_sha256")
             valid_shas = {exp_sha} | ({alt_sha} if isinstance(alt_sha, str) and alt_sha else set())
             a_att = a_st.get("attestation") or {}
             obs_sha = a_att.get("report_sha256")
-            if obs_sha not in valid_shas:
+            if not isinstance(obs_sha, str) or obs_sha not in valid_shas:
                 raise AssertionError(
                     f"Stage {idx} ({pkg_name}) report_sha256 mismatch: expected {exp_sha}, got {obs_sha}."
                 )
