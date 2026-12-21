@@ -1,0 +1,1005 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified documentation for sextant-ivim, conformal-ivim, and ivimbench in quantitative IVIM diffusion MRI.">
+      
+      
+        <meta name="author" content="Avery Karlin">
+      
+      
+        <link rel="canonical" href="https://akarlin3.github.io/IVIMBench/api/">
+      
+      
+        <link rel="prev" href="../tutorials/shift-monitoring/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>API Reference - IVIM Quantitative-MRI Suite</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#api-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="IVIM Quantitative-MRI Suite" class="md-header__button md-logo" aria-label="IVIM Quantitative-MRI Suite" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IVIM Quantitative-MRI Suite
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/akarlin3/IVIMBench" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    akarlin3/IVIMBench
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../tutorials/boundary-railing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorial 1: Diagnosing D* Boundary-Railing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../tutorials/conformal-intervals/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorial 2: Conformal Intervals & 2D Multi-Echo Rescue
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../tutorials/shift-monitoring/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tutorial 3: Label-Free Deployment Shift Monitoring
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="IVIM Quantitative-MRI Suite" class="md-nav__button md-logo" aria-label="IVIM Quantitative-MRI Suite" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IVIM Quantitative-MRI Suite
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/akarlin3/IVIMBench" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    akarlin3/IVIMBench
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/boundary-railing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial 1: Diagnosing D* Boundary-Railing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/conformal-intervals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial 2: Conformal Intervals & 2D Multi-Echo Rescue
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/shift-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial 3: Label-Free Deployment Shift Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sextant_ivim-sextant-ivim-v120" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sextant_ivim (sextant-ivim v1.2.0)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sextant_ivim (sextant-ivim v1.2.0)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fitting-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fitting &amp; Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conformal_ivim-conformal-ivim-v130" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        conformal_ivim (conformal-ivim v1.3.0)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="conformal_ivim (conformal-ivim v1.3.0)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#classes-core-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes &amp; Core Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ivimbench-ivimbench-v160" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ivimbench (ivimbench v1.6.0)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ivimbench (ivimbench v1.6.0)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reference-phantoms-evaluation-decision-utilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference Phantoms, Evaluation &amp; Decision Utilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sextant_ivim-sextant-ivim-v120" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sextant_ivim (sextant-ivim v1.2.0)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sextant_ivim (sextant-ivim v1.2.0)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fitting-diagnostics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fitting &amp; Diagnostics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conformal_ivim-conformal-ivim-v130" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        conformal_ivim (conformal-ivim v1.3.0)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="conformal_ivim (conformal-ivim v1.3.0)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#classes-core-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes &amp; Core Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ivimbench-ivimbench-v160" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ivimbench (ivimbench v1.6.0)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ivimbench (ivimbench v1.6.0)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reference-phantoms-evaluation-decision-utilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference Phantoms, Evaluation &amp; Decision Utilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
+<p>Core public entry points across <code>sextant_ivim</code>, <code>conformal_ivim</code>, and <code>ivimbench</code>.</p>
+<hr />
+<h2 id="sextant_ivim-sextant-ivim-v120"><code>sextant_ivim</code> (<code>sextant-ivim</code> v1.2.0)<a class="headerlink" href="#sextant_ivim-sextant-ivim-v120" title="Permanent link">&para;</a></h2>
+<p>1D single-echo and 2D <code>(b, TE)</code> IVIM forward modeling, bounded NLLS fitting, analytical Fisher Information Matrices / CRLBs, boundary-railing diagnostics, and NIfTI-1 volumetric I/O.</p>
+<h3 id="fitting-diagnostics">Fitting &amp; Diagnostics<a class="headerlink" href="#fitting-diagnostics" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Primary Return Type / Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>fit_ivim(bvals, signal, *, method='segmented', b_thresh=200.0, bounds_D=(1e-4, 5e-3), bounds_D_star=(3e-3, 0.15), bounds_f=(0.0, 0.7), rail_tol=0.01)</code></td>
+<td style="text-align: left;">Segmented two-step or simultaneous bounded NLLS fit across 1D spectra or 2D/3D/4D arrays (<code>b_values</code> / <code>signals</code> keyword aliases also accepted)</td>
+<td style="text-align: left;"><code>IVIMFitResult</code> (<code>.D</code>, <code>.D_star</code>, <code>.f</code>, <code>.S0</code>, <code>.railed_mask</code>, <code>.lower_mask</code>, <code>.upper_mask</code>, <code>.frac_railed</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fit_t2_ivim(signals, bvalues, te_values, *, b_values=None, bounds=None, b_thresh=200.0, rail_tol=0.01)</code></td>
+<td style="text-align: left;">Joint 2D <code>(b, TE)</code> relaxation-compensated NLLS estimating <code>(D, D*, f, T2_p, T2_t, S0)</code></td>
+<td style="text-align: left;"><code>T2IVIMFitResult</code> (<code>.D</code>, <code>.D_star</code>, <code>.f</code>, <code>.T2_p</code>, <code>.T2_t</code>, <code>.S0</code>, <code>.railed_mask</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>classify_railing(D_star, bounds_D_star=(3e-3, 0.15), rel_tol=0.01, bounds=None)</code></td>
+<td style="text-align: left;">Ground-truth-free detection of estimates within <code>rel_tol</code> of box constraints</td>
+<td style="text-align: left;"><code>dict</code> (<code>railed_mask</code>, <code>lower_mask</code>, <code>upper_mask</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bootstrap_railing_ci(railed_mask, n_boot=5000, seed=20260613, level=0.95)</code></td>
+<td style="text-align: left;">Nonparametric percentile bootstrap confidence interval for railing percentage</td>
+<td style="text-align: left;"><code>tuple[float, float, float]</code> <code>(pct, ci_low, ci_high)</code> in <code>[0, 100]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>compute_crlb(bvals, D, D_star, f, snr=50.0, S0=1.0, reg=1e-12)</code></td>
+<td style="text-align: left;">Exact analytical 3x3 Fisher Information Matrix and Cramér–Rao lower bounds</td>
+<td style="text-align: left;"><code>dict</code> (<code>std</code>, <code>cov</code>, <code>fim</code>, <code>cv_D_star</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>compute_t2_ivim_crlb(bvalues, te_values, D=0.001, D_star=0.025, f=0.15, T2_p=42.0, T2_t=95.0, snr=None)</code></td>
+<td style="text-align: left;">Exact analytical 5x5 (or 6x6 with <code>include_s0=True</code>) Fisher matrix and CRLBs</td>
+<td style="text-align: left;"><code>dict</code> (<code>fim</code>, <code>cov</code>, <code>crlb_std</code>, <code>std</code>, <code>condition_number</code>, <code>cv</code>, <code>cv_D_star</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>compare_1d_vs_2d_railing(bvalues=None, te_values=None, *, snr=65.0, n_trials=128, match_scan_time=True, seed=20260613)</code></td>
+<td style="text-align: left;">Equal-scan-time Monte Carlo comparison between single-echo 1D and multi-echo 2D IVIM</td>
+<td style="text-align: left;"><code>RailingComparisonResult</code> (<code>.railing_rate_1d</code>, <code>.railing_rate_2d</code>, <code>.f_bias_1d</code>, <code>.f_bias_2d</code>, <code>.d_star_rmse_1d</code>, <code>.d_star_rmse_2d</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fit_volume_files(dwi_path, bval_path, out_dir, mask_path=None, te_path=None, n_jobs=1, *, mode='auto', method='segmented')</code></td>
+<td style="text-align: left;">Multi-core volumetric fitting from NIfTI-1 + FSL <code>.bval</code> (and optional <code>.te</code>) files</td>
+<td style="text-align: left;"><code>dict</code> of saved output NIfTI map paths and railing statistics</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>run_audit(seed=42, ...)</code></td>
+<td style="text-align: left;">Deterministic Suite I Stage 1 audit contract</td>
+<td style="text-align: left;"><code>AuditReport</code> (<code>.status</code>, <code>.verdict</code>, <code>.metrics</code>, <code>.attestation.report_sha256</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="conformal_ivim-conformal-ivim-v130"><code>conformal_ivim</code> (<code>conformal-ivim</code> v1.3.0)<a class="headerlink" href="#conformal_ivim-conformal-ivim-v130" title="Permanent link">&para;</a></h2>
+<p>Distribution-free conformal prediction intervals, online adaptive tracking, label-free batch shift monitoring, voxel OOD screening, and scan-rescan repeatability verification.</p>
+<h3 id="classes-core-functions">Classes &amp; Core Functions<a class="headerlink" href="#classes-core-functions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Key Methods &amp; Signature</th>
+<th style="text-align: left;">Return Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ConformalIVIM(estimator=None, alpha=0.10, method='auto', b=DEFAULT_B_VALUES, clip_bounds=None, random_state=0)</code></td>
+<td style="text-align: left;"><code>.fit(X_train, Y_train)</code>, <code>.calibrate(X_cal, Y_cal, strata=None)</code>, <code>.fit_calibrate(...)</code>, <code>.predict(X_test)</code>, <code>.predict_interval(X_test, alpha=None, weights_cal=None, weights_test=None, strata=None)</code>, <code>.evaluate(X_test, Y_test)</code></td>
+<td style="text-align: left;"><code>predict</code> returns <code>(N, 3)</code> array <code>[D, D*, f]</code>; <code>predict_interval</code> returns <code>(lower, upper)</code> <code>(N, 3)</code> arrays</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>AdaptiveConformalIVIM(base_conformal=None, *, alpha=0.10, method='aci', gamma=0.05, b=DEFAULT_B_VALUES, random_state=0)</code></td>
+<td style="text-align: left;"><code>.fit(X_train, Y_train)</code>, <code>.calibrate(X_cal, Y_cal, *, fit_monitor=True)</code>, <code>.predict_interval(X_test)</code>, <code>.update(X_t, Y_t)</code>, <code>.update_from_shift_score(X_t)</code></td>
+<td style="text-align: left;"><code>update</code> returns <code>dict</code> with <code>err_t</code>, <code>coverage_t</code>, <code>alpha_t</code>, <code>quantiles_t</code>, <code>mean_width_t</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DeploymentValidityMonitor(fpr=0.05, n_null=400, seed=0)</code></td>
+<td style="text-align: left;"><code>.fit(cal_feat, cal_resid=None, *, b=...)</code>, <code>.fit_signals(X_cal, *, b=...)</code>, <code>.evaluate(test_feat, ...)</code>, <code>.evaluate_signals(X_test)</code></td>
+<td style="text-align: left;"><code>dict</code> with <code>fires</code>, <code>maha</code> (<code>hotelling_t2</code>, <code>hotelling_p</code>), <code>resid</code> (<code>std_z_score</code>), <code>auc</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>VoxelOODDetector(alpha_ood=0.05, *, b=DEFAULT_B_VALUES, n_neighbors=10, ood_action='widen_to_bounds', repeat_scan_threshold=0.20, seed=0)</code></td>
+<td style="text-align: left;"><code>.fit(cal_signals, cal_resid=None, *, b=...)</code>, <code>.detect(X_test, conformal_model=None)</code>, <code>.evaluate(signals, *, lower=..., upper=...)</code></td>
+<td style="text-align: left;"><code>dict</code> with <code>ood_scores</code>, <code>p_values</code>, <code>ood_mask</code>, <code>ood_fraction</code>, <code>repeat_scan</code>, <code>adjusted_intervals</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>evaluate_scan_rescan_scale(intervals_scan1, params_scan1, params_scan2, seed=42, *, alpha=0.10, n_boot=500)</code></td>
+<td style="text-align: left;">Tests interval scale against paired repeated-acquisition test–retest dispersion (also accepts <code>(params_scan1, params_scan2, intervals_scan1)</code> argument order)</td>
+<td style="text-align: left;"><code>RepeatabilityScaleReport</code> (<code>.repeatability_coverage</code>, <code>.sigma_repeat_over_width</code>, <code>.standardized_residual_rms</code>, <code>.spearman_r</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>fit_predict_volume(dwi, bvals=None, mask=None, *, method='cqr', alpha=0.10, snr=30.0, n_train=300, n_cal=250, seed=42)</code></td>
+<td style="text-align: left;">End-to-end 3D/4D array or NIfTI volumetric point predictions and conformal intervals</td>
+<td style="text-align: left;"><code>dict</code> with spatial parameter/interval maps and optional monitor output</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>generate_cohort(n_train, n_cal, n_test, snr_grid=(10, 20, 30, 50, 100), b=DEFAULT_B_VALUES, seed=20260613, *, family='biexp', organ=None)</code></td>
+<td style="text-align: left;">Deterministic train/calibration/test IVIM signal cohort generator</td>
+<td style="text-align: left;"><code>Cohort</code> (<code>.b</code>, <code>.signals</code>, <code>.params</code>, <code>.snr</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>simulate_ivim_signal(b, D, Dstar, f, *, S0=1.0, te=None, snr=30.0, noise='rician', family='biexp', seed=...)</code></td>
+<td style="text-align: left;">Vectorized 1D/2D forward model with Gaussian, Rician, or non-central chi noise</td>
+<td style="text-align: left;"><code>(N, M)</code> signal array</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ivimbench-ivimbench-v160"><code>ivimbench</code> (<code>ivimbench</code> v1.6.0)<a class="headerlink" href="#ivimbench-ivimbench-v160" title="Permanent link">&para;</a></h2>
+<p>Synthetic cohorts, 2D/3D Digital Reference Objects, standardized estimator evaluation, acquisition schedule optimization, model-misspecification and repeatability evaluation suites, and clinical decision Value-of-Information metrics.</p>
+<h3 id="reference-phantoms-evaluation-decision-utilities">Reference Phantoms, Evaluation &amp; Decision Utilities<a class="headerlink" href="#reference-phantoms-evaluation-decision-utilities" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Key Arguments</th>
+<th style="text-align: left;">Return Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>generate_cohort(protocol='osipi', organ='liver', n_voxels=10000, snr=30.0, seed=42, *, noise_type='rician', family='biexp')</code></td>
+<td style="text-align: left;">Organ priors (<code>liver</code>, <code>pancreas</code>, <code>kidney</code>, <code>brain</code>, <code>prostate</code>, <code>breast</code>) and OSIPI/clinical protocols</td>
+<td style="text-align: left;"><code>SyntheticCohort</code> (<code>.signals</code>, <code>.bvalues</code>, <code>.D</code>, <code>.D_star</code>, <code>.f</code>, <code>.params</code>, <code>.to_scorer_inputs()</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>generate_dro(shape=(64, 64), organ='liver', protocol='osipi', snr=30.0, *, lesions='default', b1_inhomogeneity=0.0, seed=42)</code></td>
+<td style="text-align: left;">Multi-slice spatial 2D/3D DRO with tissue regions and focal lesions</td>
+<td style="text-align: left;"><code>DigitalReferenceObject</code> (<code>.signals</code>, <code>.foreground_mask</code>, <code>.to_voxels(...)</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>list_protocols()</code></td>
+<td style="text-align: left;">Returns built-in clinical and OSIPI <span class="arithmatex">\(b\)</span>-value schedules</td>
+<td style="text-align: left;"><code>Mapping[str, AcquisitionProtocol]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>BenchmarkSuite(protocol='osipi', snr=30.0, *, alpha=0.10, sd_convention='honest_crlb', n_boot=1000, seed=42)</code></td>
+<td style="text-align: left;"><code>.evaluate(y_true, *, point_pred=..., lower=..., upper=..., std_pred=..., method=...)</code> and <code>.compare(y_true, methods)</code></td>
+<td style="text-align: left;"><code>BenchmarkReport</code> (<code>.to_dataframe()</code>, <code>.parameters</code>, <code>.railing</code>, <code>.crlb_dstar_wall_ratio</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SchemeEvaluator(*, organ='liver', snr=30.0, alpha=0.10, n_voxels=300, equal_scan_time_minutes=None, seed=42)</code></td>
+<td style="text-align: left;"><code>.compare(schemes, *, reference=None, include_optimized=False, optimized_n_b=8)</code></td>
+<td style="text-align: left;"><code>SchemeComparisonReport</code> (<code>.summary_dataframe</code>, <code>.dataframe</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>evaluate_decision_voi(y_true, lower, upper, *, point=None, taus=None, parameter='D', direction='less', cost_ratio=0.20, alpha=0.10, seed=42)</code></td>
+<td style="text-align: left;">Threshold decision-regret and net-benefit Value-of-Information curve over <span class="arithmatex">\(\tau\)</span></td>
+<td style="text-align: left;"><code>DecisionVoIReport</code> (net utility &amp; regret across interval scales)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>compute_decision_calibration_gap(intervals=None, truth=None, cost_asymmetry=3.0, threshold_grid=None, *, alpha=0.10, bvalues='osipi', snr=30.0, seed=42)</code></td>
+<td style="text-align: left;">Solves utility-optimal <span class="arithmatex">\(\tau^*\)</span> vs statistical <span class="arithmatex">\(\tau_{\text{stat}}\)</span> and shift separation AUCs</td>
+<td style="text-align: left;"><code>DecisionCalibrationGapReport</code> (<code>.tau_stat</code>, <code>.tau_star</code>, <code>.gap</code>, <code>.value_of_calibration</code>, <code>.value_of_trust_gate</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>export_bids_derivatives(...)</code> / <code>generate_html_report(...)</code></td>
+<td style="text-align: left;">Zero-dependency BIDS-qMRI NIfTI + JSON derivatives writer and interactive HTML leaderboard</td>
+<td style="text-align: left;">Exported file manifest / HTML file path</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>run_audit(seed=42, ...)</code></td>
+<td style="text-align: left;">Deterministic Suite I Stage 3 audit contract</td>
+<td style="text-align: left;"><code>AuditReport</code> (<code>.status</code>, <code>.verdict</code>, <code>.metrics</code>, <code>.attestation.report_sha256</code>)</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

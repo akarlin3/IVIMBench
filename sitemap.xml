@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://akarlin3.github.io/IVIMBench/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://akarlin3.github.io/IVIMBench/api/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://akarlin3.github.io/IVIMBench/tutorials/boundary-railing/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://akarlin3.github.io/IVIMBench/tutorials/conformal-intervals/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+    <url>
+         <loc>https://akarlin3.github.io/IVIMBench/tutorials/shift-monitoring/</loc>
+         <lastmod>2026-12-21</lastmod>
+    </url>
+</urlset>
