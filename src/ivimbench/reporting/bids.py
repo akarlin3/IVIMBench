@@ -14,6 +14,7 @@ plus ``dataset_description.json``, per-map JSON sidecars (``BValues``,
 from __future__ import annotations
 
 import gzip
+import html
 import json
 import re
 import struct
@@ -608,8 +609,8 @@ def export_bids_derivatives(
 </head>
 <body>
   <div class="card">
-    <h2>BIDS-Derivatives qMRI Summary: <code>sub-{sub_label}</code> <span class="badge">PHI-Free · v{__version__}</span></h2>
-    <p>Protocol: <strong>{proto_key}</strong> &nbsp;|&nbsp; Estimator: <strong>{algo_name}</strong> &nbsp;|&nbsp; Foreground Voxels: <strong>{n_fg}</strong></p>
+    <h2>BIDS-Derivatives qMRI Summary: <code>sub-{html.escape(str(sub_label))}</code> <span class="badge">PHI-Free · v{__version__}</span></h2>
+    <p>Protocol: <strong>{html.escape(str(proto_key))}</strong> &nbsp;|&nbsp; Estimator: <strong>{html.escape(str(algo_name))}</strong> &nbsp;|&nbsp; Foreground Voxels: <strong>{n_fg}</strong></p>
     {svg_markup}
     <table>
       <thead><tr><th>Derivative Metric</th><th>Observed Value</th><th>Units</th></tr></thead>
