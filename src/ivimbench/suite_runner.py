@@ -1346,7 +1346,16 @@ def verify_against_lock(
     verified = 0
 
     rep_pkgs = {str(e["name"]): e for e in rep_dict.get("packages", []) if e.get("installed")}
-    if lock_pkgs:
+    if not lock_pkgs:
+        mismatches.append(
+            {
+                "package": "audit_lock",
+                "reason": "empty_lock_packages",
+                "expected": ">=1",
+                "observed": 0,
+            }
+        )
+    else:
         exp_chain_sha = lock_dict.get("chain_sha256")
         if not isinstance(exp_chain_sha, str) or not exp_chain_sha:
             mismatches.append(
@@ -1359,9 +1368,11 @@ def verify_against_lock(
             )
         else:
             chain_inputs: list[str] = []
+            suite_i_lock_names: list[str] = []
             for s in AVERYCORP_SUITE_REGISTRY:
                 if s.suite_id != "1" or s.name not in lock_pkgs:
                     continue
+                suite_i_lock_names.append(s.name)
                 ref = lock_pkgs[s.name]
                 if s.name in rep_pkgs:
                     entry = rep_pkgs[s.name]
@@ -1390,6 +1401,20 @@ def verify_against_lock(
                         "reason": "chain_sha256_mismatch",
                         "expected": recomputed_chain,
                         "observed": exp_chain_sha,
+                    }
+                )
+            elif (
+                "chain_sha256" in rep_dict
+                and suite_i_lock_names
+                and all(name in rep_pkgs for name in suite_i_lock_names)
+                and rep_dict.get("chain_sha256") != exp_chain_sha
+            ):
+                mismatches.append(
+                    {
+                        "package": "suite_i_chain",
+                        "reason": "chain_sha256_mismatch",
+                        "expected": exp_chain_sha,
+                        "observed": rep_dict.get("chain_sha256"),
                     }
                 )
 
@@ -1429,6 +1454,16 @@ def verify_against_lock(
                     "observed": obs_sha,
                 }
             )
+
+    if verified == 0 and lock_pkgs:
+        mismatches.append(
+            {
+                "package": "audit_lock",
+                "reason": "no_installed_packages_verified",
+                "expected": ">=1",
+                "observed": 0,
+            }
+        )
 
     return {
         "passed": len(mismatches) == 0,

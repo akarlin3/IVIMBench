@@ -371,20 +371,28 @@ def build_suite1_audit_chain(seed: int = 42) -> AuditChain:
     """Execute the chained 3-stage Suite I spine and return an immutable :class:`AuditChain`."""
     stages: list[dict[str, Any]] = []
     companion_specs = (
-        ("sextant_core", "sextant-ivim", 1),
-        ("conformal_ivim", "conformal-ivim", 2),
+        (("sextant_ivim.audit", "sextant_core.audit", "sextant_core"), "sextant-ivim", 1),
+        (("conformal_ivim.audit", "conformal_ivim"), "conformal-ivim", 2),
     )
     ecosystem_complete = True
 
-    for mod_name, pkg_label, stage_num in companion_specs:
-        try:
-            mod = importlib.import_module(mod_name)
+    for mod_candidates, pkg_label, stage_num in companion_specs:
+        mod = None
+        for mod_name in mod_candidates:
+            try:
+                candidate = importlib.import_module(mod_name)
+                if callable(getattr(candidate, "run_audit", None)):
+                    mod = candidate
+                    break
+            except ImportError:
+                continue
+        if mod is not None:
             rep = mod.run_audit(seed=int(seed))
             stage_dict = rep.to_dict()
             stage_dict["stage_index"] = stage_num
             stage_dict["installed"] = True
             stages.append(stage_dict)
-        except ImportError:
+        else:
             ecosystem_complete = False
             stages.append(
                 {
@@ -478,11 +486,15 @@ def verify_suite_audit_lock(
     if "packages" in expected and "stages" not in expected:
         lock_pkgs = expected.get("packages") or {}
         suite_i_names = ("sextant-ivim", "conformal-ivim", "ivimbench")
+        if not isinstance(lock_pkgs, Mapping) or not lock_pkgs:
+            raise AssertionError("Lockfile contains no Suite I packages.")
         expected_chain_inputs = [
             str(lock_pkgs[name].get("report_sha256") or "")
             for name in suite_i_names
             if name in lock_pkgs
         ]
+        if not expected_chain_inputs:
+            raise AssertionError("Lockfile contains no Suite I packages.")
         recomputed_chain = hashlib.sha256(
             json.dumps(expected_chain_inputs, separators=(",", ":")).encode("utf-8")
         ).hexdigest()
@@ -491,6 +503,7 @@ def verify_suite_audit_lock(
             raise AssertionError(
                 f"Suite I chain_sha256 mismatch: expected {recomputed_chain!r}, got {exp_chain_sha!r}."
             )
+        verified_stages = 0
         for idx, a_st in enumerate(act_stages, start=1):
             if not a_st.get("installed"):
                 continue
@@ -509,6 +522,19 @@ def verify_suite_audit_lock(
                 raise AssertionError(
                     f"Stage {idx} ({pkg_name}) report_sha256 mismatch: expected {exp_sha}, got {obs_sha}."
                 )
+            verified_stages += 1
+        if verified_stages == 0:
+            raise AssertionError("No installed stages in chain were verified against lockfile.")
+        if "chain_sha256" in actual:
+            expected_act_chain = compute_chain_sha256(act_stages)
+            act_chain_val = actual.get("chain_sha256")
+            if not isinstance(act_chain_val, str) or act_chain_val not in {
+                expected_act_chain,
+                exp_chain_sha,
+            }:
+                raise AssertionError(
+                    f"Actual chain_sha256 mismatch: expected {expected_act_chain!r}, got {act_chain_val!r}."
+                )
         return {
             "verified": True,
             "chain_sha256": str(exp_chain_sha),
@@ -523,9 +549,17 @@ def verify_suite_audit_lock(
         )
 
     exp_stages = expected.get("stages", [])
+    if not exp_stages:
+        raise AssertionError("Lockfile contains no stages.")
     if len(exp_stages) != len(act_stages):
         raise AssertionError(
             f"Stage count mismatch: expected {len(exp_stages)}, got {len(act_stages)}."
+        )
+
+    recomputed_act_chain = compute_chain_sha256(act_stages)
+    if act_chain_sha != recomputed_act_chain:
+        raise AssertionError(
+            f"Actual chain_sha256 mismatch: expected {recomputed_act_chain!r}, got {act_chain_sha!r}."
         )
 
     for idx, (e_st, a_st) in enumerate(zip(exp_stages, act_stages, strict=True), start=1):

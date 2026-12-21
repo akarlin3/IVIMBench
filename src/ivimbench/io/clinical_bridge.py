@@ -347,7 +347,14 @@ def export_slicer_rt_bundle(
     else:
         chain_dict = dict(audit_chain)
 
-    overall_status = str(chain_dict.get("overall_status", chain_dict.get("status", "PASS"))).upper()
+    raw_status = chain_dict.get("overall_status")
+    if raw_status is None:
+        raw_status = chain_dict.get("status")
+    overall_status = (
+        str(raw_status).strip().upper()
+        if raw_status is not None and str(raw_status).strip()
+        else "UNKNOWN"
+    )
     chain_sha = str(
         chain_dict.get(
             "chain_sha256",
@@ -391,20 +398,13 @@ def export_slicer_rt_bundle(
 
     dir_clean = str(direction).strip().lower()
     if dir_clean == "less":
-        # Hypoxic boost eligibility: interval upper bound (or conservative midpoint clearance) <= threshold
-        clears_threshold = upper[:, 2] <= float(decision_threshold)
-        if not np.any(clears_threshold):
-            clears_threshold = (point[:, 2] <= float(decision_threshold)) & (
-                (upper[:, 2] - lower[:, 2]) <= 0.18
-            )
+        clears_threshold = np.isfinite(upper[:, 2]) & (upper[:, 2] <= float(decision_threshold))
+    elif dir_clean == "greater":
+        clears_threshold = np.isfinite(lower[:, 2]) & (lower[:, 2] >= float(decision_threshold))
     else:
-        clears_threshold = lower[:, 2] >= float(decision_threshold)
-        if not np.any(clears_threshold):
-            clears_threshold = (point[:, 2] >= float(decision_threshold)) & (
-                (upper[:, 2] - lower[:, 2]) <= 0.18
-            )
+        raise ValueError(f"direction must be 'less' or 'greater', got {direction!r}")
 
-    if overall_status == "HALT":
+    if overall_status not in {"PASS", "WARN"}:
         eligible_1d = np.zeros(n_masked, dtype=bool)
     else:
         eligible_1d = (~dstar_railed) & (~ood_1d) & clears_threshold
