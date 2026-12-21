@@ -11,9 +11,9 @@ import numpy as np
 import pytest
 
 from ivimbench.audit import (
+    SUITE_I_NAME,
     AuditAttestation,
     AuditReport,
-    SUITE_I_NAME,
     build_suite1_audit_chain,
     compute_chain_sha256,
     verify_suite_audit_lock,
