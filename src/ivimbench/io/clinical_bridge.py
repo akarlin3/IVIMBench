@@ -404,7 +404,8 @@ def export_slicer_rt_bundle(
     else:
         raise ValueError(f"direction must be 'less' or 'greater', got {direction!r}")
 
-    if overall_status not in {"PASS", "WARN"}:
+    escalation_permitted = overall_status in {"PASS", "WARN"}
+    if not escalation_permitted:
         eligible_1d = np.zeros(n_masked, dtype=bool)
     else:
         eligible_1d = (~dstar_railed) & (~ood_1d) & clears_threshold
@@ -471,14 +472,14 @@ def export_slicer_rt_bundle(
             "audit_gate": {
                 "overall_status": overall_status,
                 "chain_sha256": chain_sha,
-                "escalation_permitted": overall_status != "HALT",
+                "escalation_permitted": escalation_permitted,
             },
             "decision_rule": {
                 "parameter": "f",
                 "direction": dir_clean,
                 "decision_threshold": float(decision_threshold),
                 "prescription_standard_gy": 2.0,
-                "prescription_boost_gy": 2.5 if overall_status != "HALT" else 2.0,
+                "prescription_boost_gy": 2.5 if escalation_permitted else 2.0,
             },
             "structures": {
                 "GTV_RT_Escalation_Eligible": {
