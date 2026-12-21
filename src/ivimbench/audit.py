@@ -441,18 +441,19 @@ def verify_audit_lock(report: AuditReport, lock_path: str | Path) -> dict[str, A
     path = Path(lock_path)
     expected = json.loads(path.read_text(encoding="utf-8"))
     actual = report.to_dict()
-    exp_att = expected.get("attestation") or {}
-    act_att = actual.get("attestation") or {}
-    if exp_att.get("input_sha256") != act_att.get("input_sha256"):
-        raise AssertionError(
-            f"Audit input_sha256 mismatch: expected {exp_att.get('input_sha256')}, "
-            f"got {act_att.get('input_sha256')}."
-        )
-    if exp_att.get("report_sha256") != act_att.get("report_sha256"):
-        raise AssertionError(
-            f"Audit report_sha256 mismatch: expected {exp_att.get('report_sha256')}, "
-            f"got {act_att.get('report_sha256')}."
-        )
+    exp_att = expected.get("attestation") if isinstance(expected.get("attestation"), Mapping) else {}
+    act_att = actual.get("attestation") if isinstance(actual.get("attestation"), Mapping) else {}
+    for sha_key in ("input_sha256", "report_sha256"):
+        exp_val = exp_att.get(sha_key)
+        act_val = act_att.get(sha_key)
+        if not isinstance(exp_val, str) or not exp_val or not isinstance(act_val, str) or not act_val:
+            raise AssertionError(
+                f"Audit {sha_key} missing or invalid: expected {exp_val!r}, got {act_val!r}."
+            )
+        if exp_val != act_val:
+            raise AssertionError(
+                f"Audit {sha_key} mismatch: expected {exp_val}, got {act_val}."
+            )
     return {"verified": True, "report_sha256": act_att.get("report_sha256")}
 
 
@@ -528,18 +529,25 @@ def verify_suite_audit_lock(
         )
 
     for idx, (e_st, a_st) in enumerate(zip(exp_stages, act_stages, strict=True), start=1):
-        e_att = e_st.get("attestation") or {}
-        a_att = a_st.get("attestation") or {}
-        if e_att.get("input_sha256") != a_att.get("input_sha256"):
-            raise AssertionError(
-                f"Stage {idx} input_sha256 mismatch: expected {e_att.get('input_sha256')}, "
-                f"got {a_att.get('input_sha256')}."
-            )
-        if e_att.get("report_sha256") != a_att.get("report_sha256"):
-            raise AssertionError(
-                f"Stage {idx} report_sha256 mismatch: expected {e_att.get('report_sha256')}, "
-                f"got {a_att.get('report_sha256')}."
-            )
+        e_att = e_st.get("attestation") if isinstance(e_st.get("attestation"), Mapping) else {}
+        a_att = a_st.get("attestation") if isinstance(a_st.get("attestation"), Mapping) else {}
+        installed = bool(e_st.get("installed") or a_st.get("installed"))
+        for sha_key in ("input_sha256", "report_sha256"):
+            exp_val = e_att.get(sha_key)
+            act_val = a_att.get(sha_key)
+            if installed and (
+                not isinstance(exp_val, str)
+                or not exp_val
+                or not isinstance(act_val, str)
+                or not act_val
+            ):
+                raise AssertionError(
+                    f"Stage {idx} {sha_key} missing or invalid: expected {exp_val!r}, got {act_val!r}."
+                )
+            if exp_val != act_val:
+                raise AssertionError(
+                    f"Stage {idx} {sha_key} mismatch: expected {exp_val}, got {act_val}."
+                )
 
     return {
         "verified": True,
