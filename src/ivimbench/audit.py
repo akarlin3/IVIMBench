@@ -449,8 +449,10 @@ def verify_audit_lock(report: AuditReport, lock_path: str | Path) -> dict[str, A
     path = Path(lock_path)
     expected = json.loads(path.read_text(encoding="utf-8"))
     actual = report.to_dict()
-    exp_att = expected.get("attestation") if isinstance(expected.get("attestation"), Mapping) else {}
-    act_att = actual.get("attestation") if isinstance(actual.get("attestation"), Mapping) else {}
+    exp_raw = expected.get("attestation") if isinstance(expected, Mapping) else None
+    act_raw = actual.get("attestation") if isinstance(actual, Mapping) else None
+    exp_att: Mapping[str, Any] = exp_raw if isinstance(exp_raw, Mapping) else {}
+    act_att: Mapping[str, Any] = act_raw if isinstance(act_raw, Mapping) else {}
     for sha_key in ("input_sha256", "report_sha256"):
         exp_val = exp_att.get(sha_key)
         act_val = act_att.get(sha_key)
