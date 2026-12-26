@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from ivimbench import (
@@ -22,6 +23,19 @@ from ivimbench import (
     unregister_estimator,
 )
 from ivimbench.phantoms.synthetic import FAMILIES
+from ivimbench.runner import dataframe_to_latex, dataframe_to_markdown
+
+
+def test_table_cells_preserve_booleans_and_mark_missing_floats() -> None:
+    # Keep the original scalar types when pandas builds the row.
+    frame = pd.DataFrame(
+        [[True, False, np.bool_(True), np.float32(np.nan), np.int32(1)]],
+        columns=list("abcde"),
+        dtype=object,
+    )
+    row = dataframe_to_markdown(frame).splitlines()[-1]
+    assert [cell.strip() for cell in row.strip("|").split("|")] == ["True", "False", "True", "--", "1"]
+    assert "True & False & True & -- & 1" in dataframe_to_latex(frame)
 
 
 def test_five_line_custom_estimator_registration_and_cleanup() -> None:
