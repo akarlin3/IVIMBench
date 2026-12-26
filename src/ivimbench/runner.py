@@ -47,7 +47,9 @@ DEFAULT_BENCHMARK_SNRS: tuple[float, ...] = (20.0, 40.0)
 
 
 def _format_cell(val: Any, float_fmt: str = ".3f", latex: bool = False) -> str:
-    if val is None or (isinstance(val, float) and np.isnan(val)):
+    if isinstance(val, (bool, np.bool_)):
+        return str(val)
+    if val is None or (isinstance(val, (float, np.floating)) and np.isnan(val)):
         return "--"
     if isinstance(val, (float, np.floating)):
         if np.isinf(val):
